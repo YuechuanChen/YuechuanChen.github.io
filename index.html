@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuechuan Chen — LLM &amp; Agent Researcher · Microelectronics @ SYSU</title>
+<meta name="description" content="Yuechuan Chen (Constantin) — undergraduate in Microelectronic Engineering at Sun Yat-sen University. Research interests: LLM, Agents, inference optimization, embedded AI.">
+<meta name="author" content="Yuechuan Chen">
+<meta property="og:title" content="Yuechuan Chen">
+<meta property="og:description" content="LLM & Agent researcher · Microelectronics @ Sun Yat-sen University">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230C1322'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23E0A458' text-anchor='middle'>YC</text></svg>">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C1322;
+  --bg2:#101B30;
+  --bg3:#17253F;
+  --ink:#EAE5DA;
+  --muted:#8C98AD;
+  --faint:#5C6B82;
+  --line:rgba(234,229,218,.10);
+  --line-strong:rgba(234,229,218,.18);
+  --accent:#E0A458;
+  --accent-ink:#F3C587;
+  --accent-soft:rgba(224,164,88,.12);
+  --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
+  --nav-h:62px;
+  color-scheme:dark;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#14100A}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;position:relative}
+.section-head{margin-bottom:44px}
+.section-eyebrow{
+  font-family:var(--mono);
+  font-size:.78rem;
+  letter-spacing:.05em;
+  color:var(--accent);
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:10px;
+}
+.section-eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);opacity:.7}
+.section-title{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(1.45rem,3vw,1.9rem);
+  letter-spacing:.02em;
+}
+.section-sub{color:var(--muted);margin-top:8px;max-width:640px;font-size:.95rem}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  height:var(--nav-h);
+  display:flex;align-items:center;
+  background:rgba(12,19,34,.82);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%}
+.nav-brand{font-family:var(--mono);font-size:.95rem;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.nav-brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(224,164,88,.8)}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-links a{font-size:.86rem;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--accent)}
+.lang-toggle{
+  font-family:var(--mono);font-size:.75rem;
+  display:flex;align-items:center;gap:2px;
+  border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;
+}
+.lang-toggle button{
+  background:none;border:none;color:var(--muted);
+  font-family:inherit;font-size:inherit;
+  padding:5px 12px;cursor:pointer;transition:all .2s;
+}
+.lang-toggle button.active{background:var(--accent-soft);color:var(--accent)}
+.nav-burger{display:none;background:none;border:1px solid var(--line-strong);border-radius:8px;color:var(--ink);width:38px;height:36px;cursor:pointer;align-items:center;justify-content:center}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:calc(var(--nav-h) + 72px) 0 72px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(234,229,218,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(234,229,218,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 75% at 50% 20%,#000 40%,transparent 100%);
+  mask-image:radial-gradient(ellipse 90% 75% at 50% 20%,#000 40%,transparent 100%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;top:-180px;right:-160px;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(224,164,88,.10),transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center}
+.hero-eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.hero-eyebrow .caret{color:var(--accent)}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:clamp(2.3rem,6vw,3.9rem);
+  line-height:1.15;
+  letter-spacing:.015em;
+  margin-bottom:14px;
+}
+.hero h1 .accent-dot{color:var(--accent)}
+.hero-sub{font-family:var(--mono);font-size:.9rem;color:var(--accent-ink);margin-bottom:18px}
+.hero-role{font-size:1.02rem;color:var(--muted);max-width:520px;margin-bottom:10px}
+.hero-tagline{font-size:.98rem;color:var(--muted);max-width:540px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.85rem;
+  padding:11px 22px;border-radius:8px;border:1px solid var(--line-strong);
+  color:var(--ink);transition:all .22s;cursor:pointer;
+}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#181104;font-weight:600}
+.btn-primary:hover{background:var(--accent-ink);box-shadow:0 6px 24px rgba(224,164,88,.28)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  border:1px solid var(--line);border-radius:14px;padding:22px 10px;
+  background:rgba(16,27,48,.55);
+}
+.stat{text-align:center}
+.stat b{font-family:var(--mono);font-size:1.55rem;font-weight:600;color:var(--accent-ink);display:block;line-height:1.2}
+.stat span{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+.hero-avatar{position:relative;justify-self:center}
+.avatar-ring{
+  width:200px;height:200px;border-radius:24px;overflow:hidden;
+  border:1px solid var(--line-strong);
+  background:var(--bg2);
+  position:relative;
+  transform:rotate(2deg);
+  box-shadow:0 0 0 8px rgba(224,164,88,.06), 0 24px 60px rgba(0,0,0,.45);
+}
+.avatar-ring img{width:100%;height:100%;object-fit:cover}
+.avatar-ring::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(224,164,88,.25)}
+.pcb-tag{
+  position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
+  color:var(--accent-ink);background:var(--bg3);
+  border:1px solid var(--line-strong);border-radius:6px;padding:6px 12px;
+  white-space:nowrap;
+}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:16px;font-size:.97rem}
+.about-text p b{color:var(--ink);font-weight:500}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  font-family:var(--mono);font-size:.76rem;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  background:rgba(16,27,48,.45);transition:all .2s;
+}
+.chip:hover{color:var(--accent-ink);border-color:var(--accent)}
+.about-card{
+  border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;
+  background:rgba(16,27,48,.55);
+}
+.about-card h3{font-family:var(--serif);font-size:1.02rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.about-card h3::before{content:"";width:20px;height:1px;background:var(--accent)}
+.about-card ul{list-style:none}
+.about-card li{
+  display:flex;gap:12px;align-items:baseline;
+  padding:9px 0;border-bottom:1px dashed var(--line);
+  font-size:.9rem;color:var(--muted);
+}
+.about-card li:last-child{border-bottom:none}
+.about-card li .t{color:var(--ink);font-weight:500;white-space:nowrap}
+.about-card li .d{color:var(--muted)}
+
+/* ---------- interests ---------- */
+.int-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.int-card{
+  border:1px solid var(--line);border-radius:14px;padding:26px;
+  background:rgba(16,27,48,.55);
+  transition:border-color .25s,transform .25s,background .25s;
+}
+.int-card:hover{border-color:rgba(224,164,88,.45);background:var(--bg3);transform:translateY(-3px)}
+.int-card .idx{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.1em}
+.int-card h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin:10px 0 8px}
+.int-card p{font-size:.9rem;color:var(--muted)}
+
+/* ---------- projects ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.proj-card{
+  border:1px solid var(--line);border-radius:14px;padding:24px 26px;
+  background:rgba(16,27,48,.55);
+  display:flex;flex-direction:column;gap:12px;
+  transition:border-color .25s,transform .25s,background .25s;
+}
+.proj-card:hover{border-color:rgba(224,164,88,.45);background:var(--bg3);transform:translateY(-3px)}
+.proj-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.proj-name{font-family:var(--mono);font-size:.95rem;color:var(--accent-ink);word-break:break-all}
+.proj-link{color:var(--faint);transition:color .2s;flex-shrink:0;display:inline-flex}
+.proj-card:hover .proj-link{color:var(--accent)}
+.proj-desc{font-size:.89rem;color:var(--muted);flex:1}
+.proj-meta{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:.74rem;color:var(--faint)}
+.lang-dot{display:inline-flex;align-items:center;gap:6px}
+.lang-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lang-c,#8C98AD)}
+.proj-star{display:inline-flex;align-items:center;gap:4px}
+.forks-note{margin-top:34px;border:1px dashed var(--line-strong);border-radius:14px;padding:20px 24px}
+.forks-note h3{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.06em;margin-bottom:12px}
+.fork-row{display:flex;flex-wrap:wrap;gap:10px}
+.fork-chip{
+  font-family:var(--mono);font-size:.76rem;color:var(--muted);
+  border:1px solid var(--line);border-radius:8px;padding:7px 13px;
+  display:inline-flex;gap:8px;align-items:center;transition:all .2s;
+}
+.fork-chip:hover{color:var(--accent-ink);border-color:var(--accent)}
+.fork-chip .tag{color:var(--faint);font-size:.68rem}
+
+/* ---------- journey ---------- */
+.timeline{position:relative;padding-left:34px;max-width:760px}
+.timeline::before{
+  content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(180deg,var(--accent),var(--line) 30%,var(--line) 70%,transparent);
+}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-34px;top:7px;
+  width:15px;height:15px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft);
+}
+.tl-item.done::before{background:var(--accent)}
+.tl-time{font-family:var(--mono);font-size:.76rem;color:var(--accent);letter-spacing:.06em;display:block;margin-bottom:4px}
+.tl-item h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.tl-item p{font-size:.9rem;color:var(--muted);max-width:560px}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-card{
+  border:1px solid var(--line);border-radius:14px;padding:26px;
+  background:rgba(16,27,48,.55);
+  display:flex;flex-direction:column;gap:8px;transition:border-color .25s,background .25s;
+}
+.contact-card:hover{border-color:rgba(224,164,88,.45);background:var(--bg3)}
+.contact-card .k{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.08em}
+.contact-card .v{font-size:1rem;color:var(--ink);word-break:break-all}
+.contact-card .v a:hover{color:var(--accent-ink)}
+.contact-cta{margin-top:22px}
+.contact-cta .btn{width:100%;justify-content:center;padding:15px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-inner p{font-size:.82rem;color:var(--faint)}
+.footer-top{font-family:var(--mono);font-size:.78rem;color:var(--muted);transition:color .2s}
+.footer-top:hover{color:var(--accent)}
+
+/* ---------- reveal ---------- */
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+[data-reveal].in{opacity:1;transform:none}
+.hero-inner [data-reveal]{transition-delay:calc(var(--i,0)*70ms)}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;gap:44px}
+  .hero-avatar{order:-1}
+  .avatar-ring{width:150px;height:150px}
+  .about-grid{grid-template-columns:1fr;gap:32px}
+  .int-grid,.proj-grid,.contact-grid{grid-template-columns:1fr}
+  .nav-links{
+    position:fixed;inset:var(--nav-h) 0 auto 0;
+    flex-direction:column;gap:0;align-items:stretch;
+    background:rgba(12,19,34,.97);border-bottom:1px solid var(--line);
+    padding:10px 24px 16px;display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-burger{display:inline-flex}
+}
+@media (max-width:520px){
+  section{padding:64px 0}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:18px 8px}
+  .wrap{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<a href="#main" class="skip" style="position:absolute;left:-9999px">Skip to content</a>
+
+<!-- ===== nav ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-brand" href="#top"><span class="dot"></span>Yuechuan<span style="color:var(--faint)">Chen</span></a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#interests" data-i18n="nav.interests">Interests</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="#journey" data-i18n="nav.journey">Journey</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      <li><div class="lang-toggle" role="group" aria-label="Language">
+        <button id="langEn" class="active">EN</button><button id="langZh">中</button>
+      </div></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== hero ===== -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-eyebrow" data-reveal style="--i:0"><span class="caret">~/</span>yuechuan-chen<span class="caret" style="margin-left:2px">_</span></div>
+      <h1 data-reveal style="--i:1">Yuechuan Chen<span class="accent-dot">.</span></h1>
+      <div class="hero-sub" data-reveal style="--i:2">// Constantin · guangzhou, cn</div>
+      <p class="hero-role" data-reveal style="--i:3" data-i18n="hero.role">Undergraduate · Microelectronic Engineering @ Sun Yat-sen University</p>
+      <p class="hero-tagline" data-reveal style="--i:4" data-i18n="hero.tagline">Researching LLM, Agents and inference optimization — while building hands-on with MCUs and automation tooling.</p>
+      <div class="hero-cta" data-reveal style="--i:5">
+        <a class="btn btn-primary" href="#projects" data-i18n="hero.cta1">View Projects</a>
+        <a class="btn btn-ghost" href="https://github.com/YuechuanChen" target="_blank" rel="noopener">GitHub Profile</a>
+      </div>
+      <div class="hero-stats" data-reveal style="--i:6">
+        <div class="stat"><b data-stat="repos">8</b><span data-i18n="stat.repos">Public repos</span></div>
+        <div class="stat"><b data-stat="own">5</b><span data-i18n="stat.own">Original projects</span></div>
+        <div class="stat"><b data-stat="langs">4</b><span data-i18n="stat.langs">Languages</span></div>
+        <div class="stat"><b>2024</b><span data-i18n="stat.since">On GitHub since</span></div>
+      </div>
+    </div>
+    <div class="hero-avatar" data-reveal style="--i:2">
+      <div class="avatar-ring"><img src="assets/avatar.png" alt="Portrait of Yuechuan Chen" width="200" height="200"></div>
+      <div class="pcb-tag">SYS<span style="color:var(--faint)">U</span> · 2023–2027</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== about ===== -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="section-eyebrow">about</div>
+      <h2 class="section-title" data-i18n="about.title">About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text" data-reveal>
+        <p data-i18n="about.p1">I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM &amp; Agent research to MCU-level engineering.</p>
+        <p data-i18n="about.p2">I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.</p>
+        <p data-i18n="about.p3">I'm actively looking for research opportunities in machine learning, and always open to collaboration.</p>
+        <div class="chip-row" style="margin-top:20px">
+          <span class="chip">LLM</span><span class="chip">Agents</span><span class="chip">Inference Optimization</span><span class="chip">PyTorch</span><span class="chip">MCU / ESP32</span>
+        </div>
+      </div>
+      <aside class="about-card" data-reveal>
+        <h3 data-i18n="about.facts">Fast Facts</h3>
+        <ul>
+          <li><span class="t" data-i18n="about.f1k">Degree</span><span class="d" data-i18n="about.f1v">B.Eng. Microelectronic Engineering</span></li>
+          <li><span class="t" data-i18n="about.f2k">University</span><span class="d" data-i18n="about.f2v">Sun Yat-sen University</span></li>
+          <li><span class="t" data-i18n="about.f3k">Focus</span><span class="d" data-i18n="about.f3v">LLM · Agents · Inference Optimization</span></li>
+          <li><span class="t" data-i18n="about.f4k">Location</span><span class="d" data-i18n="about.f4v">Guangzhou, China</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== interests ===== -->
+<section id="interests">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="section-eyebrow">research interests</div>
+      <h2 class="section-title" data-i18n="int.title">What I Work On</h2>
+      <p class="section-sub" data-i18n="int.sub">Four threads that run through my study and projects.</p>
+    </div>
+    <div class="int-grid">
+      <article class="int-card" data-reveal>
+        <div class="idx">01</div>
+        <h3 data-i18n="int.1t">LLM &amp; Agents</h3>
+        <p data-i18n="int.1d">Large language models, reasoning, tool use and autonomous workflows — my current core focus.</p>
+      </article>
+      <article class="int-card" data-reveal>
+        <div class="idx">02</div>
+        <h3 data-i18n="int.2t">Inference Optimization</h3>
+        <p data-i18n="int.2d">Making LLM serving faster and cheaper — latency, throughput, and memory-efficient deployment.</p>
+      </article>
+      <article class="int-card" data-reveal>
+        <div class="idx">03</div>
+        <h3 data-i18n="int.3t">ML / DL Foundations</h3>
+        <p data-i18n="int.3d">Structured notes and hands-on practice with PyTorch — from fundamentals to applied systems.</p>
+      </article>
+      <article class="int-card" data-reveal>
+        <div class="idx">04</div>
+        <h3 data-i18n="int.4t">Embedded AI</h3>
+        <p data-i18n="int.4d">Bringing intelligence to constrained hardware — ATmega16, ESP32 and beyond.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== projects ===== -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="section-eyebrow">projects</div>
+      <h2 class="section-title" data-i18n="proj.title">Selected Projects</h2>
+      <p class="section-sub" data-i18n="proj.sub">Original work — learning notes, developer tools and embedded builds.</p>
+    </div>
+    <div class="proj-grid">
+
+      <article class="proj-card" data-reveal>
+        <div class="proj-top">
+          <span class="proj-name">Notes</span>
+          <a class="proj-link" href="https://github.com/YuechuanChen/Notes" target="_blank" rel="noopener" aria-label="Notes repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
+        </div>
+        <p class="proj-desc" data-i18n="proj.notes">Structured notes for ML/DL and LLM — concepts, paper ideas and hands-on practice.</p>
+        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#A8C7E0">Markdown</span><span>2026</span></div>
+      </article>
+
+      <article class="proj-card" data-reveal>
+        <div class="proj-top">
+          <span class="proj-name">MCU_designer</span>
+          <a class="proj-link" href="https://github.com/YuechuanChen/MCU_designer" target="_blank" rel="noopener" aria-label="MCU_designer repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
+        </div>
+        <p class="proj-desc" data-i18n="proj.mcu">A powerful and knowledgeable MCU project design assistant for planning microcontroller-based builds.</p>
+        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#5D6FB0">C</span><span>2026</span></div>
+      </article>
+
+      <article class="proj-card" data-reveal>
+        <div class="proj-top">
+          <span class="proj-name">International_Admission_Advisor</span>
+          <a class="proj-link" href="https://github.com/YuechuanChen/International_Admission_Advisor" target="_blank" rel="noopener" aria-label="International_Admission_Advisor repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
+        </div>
+        <p class="proj-desc" data-i18n="proj.advisor">A CodeX / Claude Code skill — your personal graduate-admission advisor.</p>
+        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#E8B339">Python</span><span>2026</span></div>
+      </article>
+
+      <article class="proj-card" data-reveal>
+        <div class="proj-top">
+          <span class="proj-name">ESP32_TMP102_TempRecorder</span>
+          <a class="proj-link" href="https://github.com/YuechuanChen/ESP32_TMP102_TempRecorder" target="_blank" rel="noopener" aria-label="ESP32_TMP102_TempRecorder repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
+        </div>
+        <p class="proj-desc" data-i18n="proj.esp32">An ESP32-based temperature recorder built around the TMP102 sensor.</p>
+        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#D9B53C">JavaScript</span><span>2026</span></div>
+      </article>
+
+      <article class="proj-card" data-reveal>
+        <div class="proj-top">
+          <span class="proj-name">ATMEGA16-ASSISTANT</span>
+          <a class="proj-link" href="https://github.com/YuechuanChen/ATMEGA16-ASSISTANT" target="_blank" rel="noopener" aria-label="ATMEGA16-ASSISTANT repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
+        </div>
+        <p class="proj-desc" data-i18n="proj.atmega">An assistant project for the ATmega16 MCU development workflow.</p>
+        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#5D6FB0">C</span><span class="proj-star"><svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l2 4.1 4.5.6-3.3 3.1.8 4.4L8 11.5l-4 2.2.8-4.4L1.5 6.2l4.5-.6z"/></svg>1</span><span>2026</span></div>
+      </article>
+
+      <article class="proj-card" data-reveal>
+        <div class="proj-top">
+          <span class="proj-name">SuperPoint</span>
+          <a class="proj-link" href="https://github.com/YuechuanChen/SuperPoint" target="_blank" rel="noopener" aria-label="SuperPoint fork"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
+        </div>
+        <p class="proj-desc" data-i18n="proj.superpoint">Efficient neural feature detection and description — studied and explored in depth.</p>
+        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#8C98AD">Fork</span><span>2024</span></div>
+      </article>
+
+    </div>
+    <div class="forks-note" data-reveal>
+      <h3 data-i18n="proj.forks">More references &amp; forks</h3>
+      <div class="fork-row">
+        <a class="fork-chip" href="https://github.com/YuechuanChen/pytorch" target="_blank" rel="noopener">pytorch <span class="tag">pytorch/pytorch</span></a>
+        <a class="fork-chip" href="https://github.com/YuechuanChen/better-genshin-impact" target="_blank" rel="noopener">better-genshin-impact <span class="tag">BetterGI · C#</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== journey ===== -->
+<section id="journey">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="section-eyebrow">journey</div>
+      <h2 class="section-title" data-i18n="jr.title">Timeline</h2>
+      <p class="section-sub" data-i18n="jr.sub">A short history of building, learning and exploring.</p>
+    </div>
+    <div class="timeline" data-reveal>
+      <div class="tl-item done">
+        <span class="tl-time">2024.01</span>
+        <h3 data-i18n="jr.1t">Joined GitHub</h3>
+        <p data-i18n="jr.1d">Started the open-source and research journey.</p>
+      </div>
+      <div class="tl-item done">
+        <span class="tl-time">2024.03</span>
+        <h3 data-i18n="jr.2t">SuperPoint</h3>
+        <p data-i18n="jr.2d">Explored neural feature detection by studying the SuperPoint architecture.</p>
+      </div>
+      <div class="tl-item done">
+        <span class="tl-time">2026.03</span>
+        <h3 data-i18n="jr.3t">Notes</h3>
+        <p data-i18n="jr.3d">Began structured learning notes for ML/DL and LLM.</p>
+      </div>
+      <div class="tl-item done">
+        <span class="tl-time">2026.05</span>
+        <h3 data-i18n="jr.4t">Two assistant tools</h3>
+        <p data-i18n="jr.4d">Shipped MCU_designer and International_Admission_Advisor — practical developer &amp; admission helpers.</p>
+      </div>
+      <div class="tl-item done">
+        <span class="tl-time">2026.06</span>
+        <h3 data-i18n="jr.5t">Embedded builds</h3>
+        <p data-i18n="jr.5d">Hands-on hardware: ESP32 temperature recorder and ATmega16 development assistant.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-time">2026.09</span>
+        <h3 data-i18n="jr.6t">Now</h3>
+        <p data-i18n="jr.6d">Deepening LLM &amp; Agent research and preparing for graduate study.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== contact ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <div class="section-eyebrow">contact</div>
+      <h2 class="section-title" data-i18n="ct.title">Get in Touch</h2>
+      <p class="section-sub" data-i18n="ct.sub">Research collaborations, questions or just saying hi — always welcome.</p>
+    </div>
+    <div class="contact-grid" data-reveal>
+      <div class="contact-card">
+        <span class="k" data-i18n="ct.email">Email</span>
+        <span class="v"><a href="mailto:chenych227@mail2.sysu.edu.cn">chenych227@mail2.sysu.edu.cn</a></span>
+      </div>
+      <div class="contact-card">
+        <span class="k" data-i18n="ct.github">GitHub</span>
+        <span class="v"><a href="https://github.com/YuechuanChen" target="_blank" rel="noopener">github.com/YuechuanChen</a></span>
+      </div>
+      <div class="contact-card">
+        <span class="k" data-i18n="ct.loc">Location</span>
+        <span class="v" data-i18n="ct.locv">Guangzhou, China</span>
+      </div>
+      <div class="contact-card">
+        <span class="k" data-i18n="ct.status">Status</span>
+        <span class="v" data-i18n="ct.statusv">Open to research opportunities</span>
+      </div>
+    </div>
+    <div class="contact-cta" data-reveal>
+      <a class="btn btn-primary" href="mailto:chenych227@mail2.sysu.edu.cn" data-i18n="ct.cta">Send me an email</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Yuechuan Chen · <span data-i18n="ft.built">Built with plain HTML, CSS &amp; JavaScript</span></p>
+    <a class="footer-top" href="#top" data-i18n="ft.top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== i18n ===== */
+  var I18N = {
+    en: {
+      "nav.about":"About","nav.interests":"Interests","nav.projects":"Projects","nav.journey":"Journey","nav.contact":"Contact",
+      "hero.role":"Undergraduate · Microelectronic Engineering @ Sun Yat-sen University",
+      "hero.tagline":"Researching LLM, Agents and inference optimization — while building hands-on with MCUs and automation tooling.",
+      "hero.cta1":"View Projects",
+      "stat.repos":"Public repos","stat.own":"Original projects","stat.langs":"Languages","stat.since":"On GitHub since",
+      "about.title":"About Me",
+      "about.p1":"I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM & Agent research to MCU-level engineering.",
+      "about.p2":"I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.",
+      "about.p3":"I'm actively looking for research opportunities in machine learning, and always open to collaboration.",
+      "about.facts":"Fast Facts",
+      "about.f1k":"Degree","about.f1v":"B.Eng. Microelectronic Engineering",
+      "about.f2k":"University","about.f2v":"Sun Yat-sen University",
+      "about.f3k":"Focus","about.f3v":"LLM · Agents · Inference Optimization",
+      "about.f4k":"Location","about.f4v":"Guangzhou, China",
+      "int.title":"What I Work On",
+      "int.sub":"Four threads that run through my study and projects.",
+      "int.1t":"LLM & Agents","int.1d":"Large language models, reasoning, tool use and autonomous workflows — my current core focus.",
+      "int.2t":"Inference Optimization","int.2d":"Making LLM serving faster and cheaper — latency, throughput, and memory-efficient deployment.",
+      "int.3t":"ML / DL Foundations","int.3d":"Structured notes and hands-on practice with PyTorch — from fundamentals to applied systems.",
+      "int.4t":"Embedded AI","int.4d":"Bringing intelligence to constrained hardware — ATmega16, ESP32 and beyond.",
+      "proj.title":"Selected Projects",
+      "proj.sub":"Original work — learning notes, developer tools and embedded builds.",
+      "proj.notes":"Structured notes for ML/DL and LLM — concepts, paper ideas and hands-on practice.",
+      "proj.mcu":"A powerful and knowledgeable MCU project design assistant for planning microcontroller-based builds.",
+      "proj.advisor":"A CodeX / Claude Code skill — your personal graduate-admission advisor.",
+      "proj.esp32":"An ESP32-based temperature recorder built around the TMP102 sensor.",
+      "proj.atmega":"An assistant project for the ATmega16 MCU development workflow.",
+      "proj.superpoint":"Efficient neural feature detection and description — studied and explored in depth.",
+      "proj.forks":"More references & forks",
+      "jr.title":"Timeline",
+      "jr.sub":"A short history of building, learning and exploring.",
+      "jr.1t":"Joined GitHub","jr.1d":"Started the open-source and research journey.",
+      "jr.2t":"SuperPoint","jr.2d":"Explored neural feature detection by studying the SuperPoint architecture.",
+      "jr.3t":"Notes","jr.3d":"Began structured learning notes for ML/DL and LLM.",
+      "jr.4t":"Two assistant tools","jr.4d":"Shipped MCU_designer and International_Admission_Advisor — practical developer & admission helpers.",
+      "jr.5t":"Embedded builds","jr.5d":"Hands-on hardware: ESP32 temperature recorder and ATmega16 development assistant.",
+      "jr.6t":"Now","jr.6d":"Deepening LLM & Agent research and preparing for graduate study.",
+      "ct.title":"Get in Touch",
+      "ct.sub":"Research collaborations, questions or just saying hi — always welcome.",
+      "ct.email":"Email","ct.github":"GitHub","ct.loc":"Location","ct.locv":"Guangzhou, China",
+      "ct.status":"Status","ct.statusv":"Open to research opportunities",
+      "ct.cta":"Send me an email",
+      "ft.built":"Built with plain HTML, CSS & JavaScript","ft.top":"Back to top"
+    },
+    zh: {
+      "nav.about":"关于","nav.interests":"研究方向","nav.projects":"项目","nav.journey":"历程","nav.contact":"联系",
+      "hero.role":"本科生 · 微电子科学与工程 @ 中山大学",
+      "hero.tagline":"研究 LLM、Agent 与推理优化——同时用 MCU 和自动化工具动手实践。",
+      "hero.cta1":"查看项目",
+      "stat.repos":"公开仓库","stat.own":"原创项目","stat.langs":"编程语言","stat.since":"加入 GitHub",
+      "about.title":"关于我",
+      "about.p1":"我是<b>中山大学微电子科学与工程</b>专业本科生（2023–2027）。我的工作处在智能系统与硬件的交汇处——从 LLM 与 Agent 研究，到 MCU 层面的工程实践。",
+      "about.p2":"目前专注于 <b>LLM 与 Agent</b>，尤其关注 <b>LLM 推理优化</b>——让大模型更快、更省地部署。我把所学整理成 ML/DL/LLM 学习笔记，并动手验证想法。",
+      "about.p3":"正在寻找机器学习方向的研究机会，也欢迎各类合作。",
+      "about.facts":"基本信息",
+      "about.f1k":"学位","about.f1v":"工学学士 · 微电子科学与工程",
+      "about.f2k":"学校","about.f2v":"中山大学",
+      "about.f3k":"方向","about.f3v":"LLM · Agent · 推理优化",
+      "about.f4k":"所在地","about.f4v":"中国 · 广州",
+      "int.title":"研究方向",
+      "int.sub":"贯穿我学习与项目的四条主线。",
+      "int.1t":"LLM 与 Agent","int.1d":"大语言模型、推理、工具调用与自主工作流——当前的核心方向。",
+      "int.2t":"推理优化","int.2d":"让 LLM 服务更快、更省——延迟、吞吐与内存高效的部署方案。",
+      "int.3t":"ML / DL 基础","int.3d":"用 PyTorch 做系统化笔记与实践——从原理到应用。",
+      "int.4t":"嵌入式 AI","int.4d":"把智能带到资源受限的硬件上——ATmega16、ESP32 等。",
+      "proj.title":"代表项目",
+      "proj.sub":"原创工作——学习笔记、开发者工具与嵌入式实践。",
+      "proj.notes":"ML/DL 与 LLM 的系统化笔记——概念、论文思路与动手实践。",
+      "proj.mcu":"功能强大的 MCU 项目设计助手，辅助规划单片机项目。",
+      "proj.advisor":"CodeX / Claude Code 技能——你的个人留学申请顾问。",
+      "proj.esp32":"基于 ESP32 与 TMP102 传感器的温度记录器。",
+      "proj.atmega":"面向 ATmega16 单片机开发流程的辅助项目。",
+      "proj.superpoint":"高效神经特征检测与描述——深入研究与探索。",
+      "proj.forks":"更多参考与 fork",
+      "jr.title":"成长历程",
+      "jr.sub":"一段关于构建、学习与探索的简短历史。",
+      "jr.1t":"加入 GitHub","jr.1d":"开启开源与科研探索之旅。",
+      "jr.2t":"SuperPoint","jr.2d":"通过研究 SuperPoint 架构探索神经特征检测。",
+      "jr.3t":"Notes","jr.3d":"开始系统整理 ML/DL 与 LLM 学习笔记。",
+      "jr.4t":"两个辅助工具","jr.4d":"发布 MCU_designer 与 International_Admission_Advisor——实用的开发与申请助手。",
+      "jr.5t":"嵌入式实践","jr.5d":"动手硬件：ESP32 温度记录器与 ATmega16 开发助手。",
+      "jr.6t":"现在","jr.6d":"深化 LLM 与 Agent 研究，并准备研究生申请。",
+      "ct.title":"联系我",
+      "ct.sub":"研究合作、问题交流或打个招呼——都欢迎。",
+      "ct.email":"邮箱","ct.github":"GitHub","ct.loc":"所在地","ct.locv":"中国 · 广州",
+      "ct.status":"状态","ct.statusv":"寻找研究机会",
+      "ct.cta":"给我发邮件",
+      "ft.built":"用纯 HTML、CSS 与 JavaScript 构建","ft.top":"回到顶部"
+    }
+  };
+
+  var curLang = "en";
+  try { curLang = localStorage.getItem("yc-lang") || "en"; } catch(e){}
+
+  function applyLang(lang){
+    curLang = lang;
+    var dict = I18N[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key = el.getAttribute("data-i18n");
+      if (dict[key]) {
+        el.innerHTML = dict[key];
+      }
+    });
+    document.getElementById("langEn").classList.toggle("active", lang === "en");
+    document.getElementById("langZh").classList.toggle("active", lang === "zh");
+    try { localStorage.setItem("yc-lang", lang); } catch(e){}
+  }
+  document.getElementById("langEn").addEventListener("click", function(){ applyLang("en"); });
+  document.getElementById("langZh").addEventListener("click", function(){ applyLang("zh"); });
+  applyLang(curLang);
+
+  /* ===== live GitHub stats ===== */
+  var fallback = { repos: "8", own: "5", langs: "4" };
+  function setStat(key, val){ var el = document.querySelector('[data-stat="'+key+'"]'); if (el) el.textContent = val; }
+  if (window.fetch) {
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var t = ctrl ? setTimeout(function(){ ctrl.abort(); }, 5000) : null;
+    fetch("https://api.github.com/users/YuechuanChen/repos?per_page=100", ctrl ? { signal: ctrl.signal } : {})
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+      .then(function(repos){
+        var own = repos.filter(function(r){ return !r.fork; });
+        var langs = {};
+        own.forEach(function(r){ if (r.language) langs[r.language] = true; });
+        setStat("repos", String(repos.length));
+        setStat("own", String(own.length));
+        setStat("langs", String(Object.keys(langs).length));
+      })
+      .catch(function(){ setStat("repos", fallback.repos); setStat("own", fallback.own); setStat("langs", fallback.langs); })
+      .finally(function(){ if (t) clearTimeout(t); });
+  }
+
+  /* ===== reveal on scroll ===== */
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ===== nav: burger + scrollspy ===== */
+  var burger = document.getElementById("navBurger");
+  var links = document.getElementById("navLinks");
+  burger.addEventListener("click", function(){ links.classList.toggle("open"); });
+  links.addEventListener("click", function(e){ if (e.target.tagName === "A") links.classList.remove("open"); });
+
+  var sections = ["about","interests","projects","journey","contact"].map(function(id){ return document.getElementById(id); });
+  var navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
+  function spy(){
+    var pos = window.scrollY + 120;
+    var cur = null;
+    sections.forEach(function(s){ if (s && s.offsetTop <= pos) cur = s.id; });
+    navAnchors.forEach(function(a){
+      a.classList.toggle("active", a.getAttribute("href") === "#" + cur);
+    });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+
+  /* ===== year ===== */
+  var y = document.getElementById("year");
+  if (y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
