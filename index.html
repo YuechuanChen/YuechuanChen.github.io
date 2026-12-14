@@ -85,8 +85,7 @@ main > .lang-toggle{position:absolute;z-index:2;top:calc(var(--nav-h) + 14px);ri
 
 /* ---------- hero ---------- */
 .hero{
-  padding:calc(var(--nav-h) + 66px) 0 48px;
-  min-height:calc(100svh - 84px);display:grid;align-items:center;
+  padding:calc(var(--nav-h) + 54px) 0 20px;
   position:relative;overflow:hidden;
 }
 .hero::before{
@@ -114,7 +113,7 @@ main > .lang-toggle{position:absolute;z-index:2;top:calc(var(--nav-h) + 14px);ri
   margin-bottom:14px;
 }
 .hero h1 .accent-dot{color:var(--accent)}
-.hero-sub{font-family:var(--mono);font-size:.9rem;color:var(--accent-ink);margin-bottom:18px}
+.hero-sub{font-family:var(--mono);font-size:.9rem;color:var(--accent-ink);margin-bottom:14px}
 .hero-role{font-size:1.02rem;color:var(--muted);max-width:520px;margin-bottom:10px}
 .hero-tagline{font-size:.98rem;color:var(--muted);max-width:540px;margin-bottom:30px}
 main > section[hidden]{display:none}
@@ -129,12 +128,16 @@ main > section:not(#about){padding-top:calc(var(--nav-h) + 66px);min-height:calc
 .btn-primary:hover{background:var(--accent-ink);box-shadow:0 6px 24px rgba(137,95,71,.28)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
 /* ---------- about ---------- */
-.about-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.about-text p{color:var(--muted);margin-bottom:16px;font-size:.97rem}
+#about{padding:0}
+.about-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.about-text p{color:var(--muted);margin-bottom:10px;font-size:.97rem}
 .about-text p b{color:var(--ink);font-weight:500}
 /* ---------- interests ---------- */
 .interest-list{max-width:780px}
-.interest-line{border-top:1px solid var(--line);padding:20px 0}
+#interests{scroll-margin-top:var(--nav-h);padding:16px 0 36px}
+#interests .wrap{max-width:820px}
+#interests .section-head{margin-bottom:14px}
+.interest-line{border-top:1px solid var(--line);padding:14px 0}
 .interest-line:last-child{border-bottom:1px solid var(--line)}
 .interest-line h3{font-family:var(--serif);font-size:1.12rem;margin:0 0 8px}
 .interest-line p{color:var(--muted);margin:0}
@@ -153,8 +156,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 .hero-inner [data-reveal]{transition-delay:calc(var(--i,0)*70ms)}
 
 /* ---------- responsive ---------- */
-@media (max-width:1000px){
-}
 @media (max-width:520px){
   section{padding:64px 0}
   .wrap{padding:0 18px}
