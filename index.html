@@ -198,7 +198,16 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 .moment-card{display:block;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fffdf9;color:inherit}
 .moment-card:hover{border-color:var(--accent)}
 .moment-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
-.moment-card h3{padding:16px 20px;font-family:var(--serif)}
+.moment-card h3{padding:14px 20px 0;font-family:var(--serif)}
+.moment-card time{display:block;padding:4px 20px 14px;font-size:.8rem;color:var(--muted)}
+.moments-dates{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:24px}
+.moments-dates label{display:grid;gap:4px;font-size:.85rem}
+.moments-dates input,.moments-dates button{font:inherit;color:inherit;background:#fffdf9;border:1px solid var(--line);border-radius:8px;padding:8px}
+.moments-dates button{cursor:pointer}
+.moments-day > h3{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted);margin:22px 0 12px}
+.moments-day > h3::after{content:"";flex:1;border-top:1px solid var(--line-strong)}
+.moments-status:empty{display:none}
+.moments-day article + article{margin-top:12px}
 </style>
 </head>
 
@@ -272,6 +281,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
         <h3 data-i18n="int.4t">Embedded AI</h3>
         <p data-i18n="int.4d">Bringing intelligence to constrained hardware — ATmega16, ESP32 and beyond.</p>
       </article>
+      </div>
     </div>
   </div>
 </section>
@@ -285,10 +295,19 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       <div class="section-head">
         <h2 class="section-title" data-i18n="nav.moments">Moments</h2>
       </div>
+      <form class="moments-dates">
+        <label><span data-i18n="moments.from">From</span><input type="date" name="from"></label>
+        <label><span data-i18n="moments.to">To</span><input type="date" name="to"></label>
+        <button type="submit" data-i18n="moments.search">Search dates</button>
+        <button type="reset" data-i18n="moments.reset">Clear</button>
+      </form>
+      <p class="moments-status" role="status"></p>
+      <div class="moments-timeline">
       <article>
         <a class="moment-card" href="./moments/posting-test/">
           <img src="assets/avatar.jpg" width="640" height="360" alt="">
           <h3 data-i18n="moments.demo.title">Posting test</h3>
+          <time datetime="2026-12-14T17:12:29+08:00">17:12 (UTC+8)</time>
         </a>
       </article>
     </div>
@@ -321,6 +340,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   /* ===== i18n ===== */
   var I18N = {
     en: {
+      "moments.from": "From",
+      "moments.to": "To",
+      "moments.search": "Search dates",
+      "moments.reset": "Clear",
+      "moments.empty": "No posts in this date range.",
+      "moments.invalid": "The end date must be on or after the start date.",
       "tech.title": "Tech Notes",
       "tech": "Tech Notes",
       "skip": "Skip to content",
@@ -347,6 +372,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "ft.built": "Built with plain HTML, CSS & JavaScript"
     },
     ja: {
+      "moments.from": "開始日",
+      "moments.to": "終了日",
+      "moments.search": "日付で検索",
+      "moments.reset": "解除",
+      "moments.empty": "この期間の投稿はありません。",
+      "moments.invalid": "終了日は開始日以降にしてください。",
       "tech.title": "技術ノート",
       "tech": "技術ノート",
       "skip": "本文へ",
@@ -373,6 +404,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "ft.built": "HTML、CSS、JavaScriptで制作"
     },
     zh: {
+      "moments.from": "开始日期",
+      "moments.to": "结束日期",
+      "moments.search": "搜索日期",
+      "moments.reset": "清除",
+      "moments.empty": "该日期范围内没有动态。",
+      "moments.invalid": "结束日期不能早于开始日期。",
       "tech.title": "技术知识库",
       "tech": "技术笔记",
       "skip": "跳到正文",
@@ -401,10 +438,69 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   };
 
   const englishTitle = document.title
+  const dateForm = document.querySelector('.moments-dates')
+  const timeline = document.querySelector('.moments-timeline')
+  const momentStatus = document.querySelector('.moments-status')
+  const dayFormat = new Intl.DateTimeFormat('en-CA', {
+    timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit'
+  })
+  const moments = [...timeline.querySelectorAll('article')].map(article => {
+    const date = new Date(article.querySelector('time').dateTime)
+    const parts = Object.fromEntries(dayFormat.formatToParts(date).map(part => [part.type,part.value]))
+    return {article, date, day:parts.year+'-'+parts.month+'-'+parts.day}
+  }).sort((a,b) => b.date-a.date)
+  let momentLang = 'en'
+  let dateRange = {from:'',to:''}
+
+  function renderMoments() {
+    const {from,to} = dateRange
+    const dictionary = I18N[momentLang]
+    const locale = momentLang === 'zh' ? 'zh-CN' : momentLang
+    const dateOptions = {timeZone:'Asia/Shanghai'}
+    const headingFormat = new Intl.DateTimeFormat(locale,{...dateOptions,dateStyle:'long'})
+    const clock = new Intl.DateTimeFormat(locale,{...dateOptions,hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+    timeline.replaceChildren()
+    if (from && to && from > to) {
+      momentStatus.textContent = dictionary['moments.invalid']
+      return
+    }
+    momentStatus.textContent = ''
+    let currentDay, group
+    for (const {article,date,day} of moments) {
+      if ((from && day < from) || (to && day > to)) continue
+      if (currentDay !== day) {
+        currentDay = day
+        group = document.createElement('div')
+        group.className = 'moments-day'
+        const heading = document.createElement('h3')
+        heading.textContent = headingFormat.format(date)
+        group.append(heading)
+        timeline.append(group)
+      }
+      article.querySelector('time').textContent = clock.format(date)+' (UTC+8)'
+      group.append(article)
+    }
+    if (!timeline.childElementCount) momentStatus.textContent = dictionary['moments.empty']
+  }
+
+  dateForm.addEventListener('submit',event => {
+    event.preventDefault()
+    const data = new FormData(dateForm)
+    dateRange = {from:data.get('from'),to:data.get('to')}
+    renderMoments()
+  })
+  dateForm.addEventListener('reset',() => {
+    dateRange = {from:'',to:''}
+    renderMoments()
+  })
+
   setupLanguages(lang => {
+    momentLang = lang
+    renderMoments()
   updateTechLibrary(lang)
     document.title = {en:englishTitle,zh:'Yuechuan Chen · 中山大学 · 微电子科学与工程',ja:'Yuechuan Chen · 中山大学 · マイクロエレクトロニクス科学工学'}[lang]
-    document.querySelectorAll('[data-i18n]').forEach(el => {
+    const translatedElements = [...new Set([...document.querySelectorAll('[data-i18n]'), ...moments.flatMap(({article}) => [...article.querySelectorAll('[data-i18n]')])])]
+    translatedElements.forEach(el => {
       el.innerHTML = I18N[lang][el.dataset.i18n]
     })
   })
