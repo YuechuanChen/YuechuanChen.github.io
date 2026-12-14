@@ -192,6 +192,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   [data-reveal]{opacity:1;transform:none;transition:none}
   *{transition:none!important}
 }
+.tech-empty{border:1px solid var(--line);border-radius:14px;background:#fffdf9;padding:26px;color:var(--muted)}
 </style>
 </head>
 
@@ -204,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     <ul class="nav-links" id="navLinks">
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#interests" data-i18n="nav.interests">Interests</a></li>
-      <li><a href="./tech/" data-i18n="tech">Tech</a></li>
+      <li><a href="#tech" data-i18n="tech">Tech</a></li>
       <li><a href="#moments" data-i18n="nav.moments">Moments</a></li>
 
     </ul>
@@ -290,6 +291,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 
 
 
+<section hidden id="tech">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title" data-i18n="tech.title">Tech Notes</h2></div>
+    <p class="tech-empty" data-i18n="tech.empty">No notes published yet.</p>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -307,6 +314,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   /* ===== i18n ===== */
   var I18N = {
     en: {
+      "tech.title": "Tech Notes",
+      "tech.empty": "No notes published yet.",
       "tech": "Tech",
       "skip": "Skip to content",
       "inference": "Inference Optimization",
@@ -333,6 +342,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "ft.built": "Built with plain HTML, CSS & JavaScript"
     },
     ja: {
+      "tech.title": "技術ノート",
+      "tech.empty": "まだノートは公開されていません。",
       "tech": "技術ノート",
       "skip": "本文へ",
       "inference": "推論の最適化",
@@ -359,6 +370,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "ft.built": "HTML、CSS、JavaScriptで制作"
     },
     zh: {
+      "tech.title": "技术知识库",
+      "tech.empty": "暂无公开笔记。",
       "tech": "技术库",
       "skip": "跳到正文",
       "inference": "推理优化",
