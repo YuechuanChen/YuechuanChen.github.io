@@ -88,15 +88,31 @@ function updateTechLibrary(lang) {
   const results = make('div')
   const expanded = new Set()
   const ordered = [...techNotes].sort((a,b) => b.date.localeCompare(a.date))
+  const dateFormat = new Intl.DateTimeFormat({zh:'zh-CN',en:'en',ja:'ja'}[lang], {
+    dateStyle:'long',
+    timeZone:'UTC'
+  })
   function render() {
     const query = search.value.trim().toLowerCase()
     results.replaceChildren()
     let count = 0
+    let currentDay, dayGroup
     for (const note of ordered) {
       if (Object.entries(filters).some(([key,select]) => select.value && note[key] !== select.value)) continue
       const meta = [label(note.field),label(note.topic),label(note.type),note.source[index]]
       if (![...meta,note.title[index],note.body[index]].join(' ').toLowerCase().includes(query)) continue
       count++
+      if (note.date !== currentDay) {
+        currentDay = note.date
+        dayGroup = make('div')
+        dayGroup.className = 'tech-day'
+        const heading = make('h4')
+        const date = make('time',dateFormat.format(new Date(currentDay)))
+        date.dateTime = currentDay
+        heading.append(date)
+        dayGroup.append(heading)
+        results.append(dayGroup)
+      }
       const card = make('details')
       card.className = 'tech-note'
       card.open = expanded.has(note)
@@ -107,7 +123,7 @@ function updateTechLibrary(lang) {
       const summary = make('summary')
       summary.append(make('span',note.title[index]),make('small',meta.slice(0,3).join(' · ')))
       card.append(summary,make('p',note.body[index]),make('small',note.source[index]+' · '+note.date))
-      results.append(card)
+      dayGroup.append(card)
     }
     status.textContent = String(count)
     if (!count) results.append(make('p',label('empty')))

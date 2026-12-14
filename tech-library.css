@@ -9,4 +9,6 @@
 .tech-note summary{cursor:pointer;font-weight:600}
 .tech-note summary small{display:block;margin-left:18px;font-weight:400}
 .tech-note p{margin:10px 0}
+.tech-day > h4{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted);margin:22px 0 12px}
+.tech-day > h4::after{content:"";flex:1;border-top:1px solid var(--line)}
 @media(max-width:520px){.tech-filters{grid-template-columns:1fr}}
