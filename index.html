@@ -9,27 +9,27 @@
 <meta property="og:title" content="Yuechuan Chen">
 <meta property="og:description" content="LLM & Agent researcher · Microelectronics @ Sun Yat-sen University">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230C1322'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23E0A458' text-anchor='middle'>YC</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23FAF7F0'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23895F47' text-anchor='middle'>YC</text></svg>">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0C1322;
-  --bg2:#101B30;
-  --bg3:#17253F;
-  --ink:#EAE5DA;
-  --muted:#8C98AD;
-  --faint:#5C6B82;
-  --line:rgba(234,229,218,.10);
-  --line-strong:rgba(234,229,218,.18);
-  --accent:#E0A458;
-  --accent-ink:#F3C587;
-  --accent-soft:rgba(224,164,88,.12);
+  --bg:#FAF7F0;
+  --bg2:#F4EEE4;
+  --bg3:#EFE5D7;
+  --ink:#40372E;
+  --muted:#726457;
+  --faint:#796858;
+  --line:rgba(64,55,46,.10);
+  --line-strong:rgba(64,55,46,.18);
+  --accent:#895F47;
+  --accent-ink:#714932;
+  --accent-soft:rgba(137,95,71,.12);
   --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
   --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,'Cascadia Code',Consolas,monospace;
   --nav-h:62px;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -43,7 +43,7 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-::selection{background:var(--accent);color:#14100A}
+::selection{background:var(--accent);color:#FFFFFF}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .mono{font-family:var(--mono)}
@@ -72,14 +72,14 @@ section{padding:88px 0;position:relative}
   position:fixed;inset:0 0 auto 0;z-index:50;
   height:var(--nav-h);
   display:flex;align-items:center;
-  background:rgba(12,19,34,.82);
+  background:rgba(250,247,240,.82);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
 .nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%}
 .nav-brand{font-family:var(--mono);font-size:.95rem;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
-.nav-brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(224,164,88,.8)}
-.nav-links{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(137,95,71,.8)}
+.nav-links{display:flex;align-items:center;gap:18px;list-style:none}
 .nav-links a{font-size:.86rem;color:var(--muted);transition:color .2s}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a.active{color:var(--accent)}
@@ -104,8 +104,8 @@ section{padding:88px 0;position:relative}
 .hero::before{
   content:"";position:absolute;inset:0;
   background-image:
-    linear-gradient(rgba(234,229,218,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(234,229,218,.035) 1px,transparent 1px);
+    linear-gradient(rgba(64,55,46,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(64,55,46,.035) 1px,transparent 1px);
   background-size:44px 44px;
   -webkit-mask-image:radial-gradient(ellipse 90% 75% at 50% 20%,#000 40%,transparent 100%);
   mask-image:radial-gradient(ellipse 90% 75% at 50% 20%,#000 40%,transparent 100%);
@@ -113,7 +113,7 @@ section{padding:88px 0;position:relative}
 }
 .hero::after{
   content:"";position:absolute;top:-180px;right:-160px;width:520px;height:520px;
-  background:radial-gradient(circle,rgba(224,164,88,.10),transparent 65%);
+  background:radial-gradient(circle,rgba(137,95,71,.10),transparent 65%);
   pointer-events:none;
 }
 .hero-inner{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center}
@@ -138,13 +138,13 @@ section{padding:88px 0;position:relative}
   padding:11px 22px;border-radius:8px;border:1px solid var(--line-strong);
   color:var(--ink);transition:all .22s;cursor:pointer;
 }
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#181104;font-weight:600}
-.btn-primary:hover{background:var(--accent-ink);box-shadow:0 6px 24px rgba(224,164,88,.28)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#FFFFFF;font-weight:600}
+.btn-primary:hover{background:var(--accent-ink);box-shadow:0 6px 24px rgba(137,95,71,.28)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
 .hero-stats{
   display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
   border:1px solid var(--line);border-radius:14px;padding:22px 10px;
-  background:rgba(16,27,48,.55);
+  background:rgba(255,253,249,.55);
 }
 .stat{text-align:center}
 .stat b{font-family:var(--mono);font-size:1.55rem;font-weight:600;color:var(--accent-ink);display:block;line-height:1.2}
@@ -156,10 +156,10 @@ section{padding:88px 0;position:relative}
   background:var(--bg2);
   position:relative;
   transform:rotate(2deg);
-  box-shadow:0 0 0 8px rgba(224,164,88,.06), 0 24px 60px rgba(0,0,0,.45);
+  box-shadow:0 0 0 8px rgba(137,95,71,.06), 0 24px 60px rgba(64,55,46,.14);
 }
 .avatar-ring img{width:100%;height:100%;object-fit:cover}
-.avatar-ring::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(224,164,88,.25)}
+.avatar-ring::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(137,95,71,.25)}
 .pcb-tag{
   position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
   font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;
@@ -176,12 +176,12 @@ section{padding:88px 0;position:relative}
 .chip{
   font-family:var(--mono);font-size:.76rem;color:var(--muted);
   border:1px solid var(--line);border-radius:999px;padding:6px 14px;
-  background:rgba(16,27,48,.45);transition:all .2s;
+  background:rgba(255,253,249,.45);transition:all .2s;
 }
 .chip:hover{color:var(--accent-ink);border-color:var(--accent)}
 .about-card{
   border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;
-  background:rgba(16,27,48,.55);
+  background:rgba(255,253,249,.55);
 }
 .about-card h3{font-family:var(--serif);font-size:1.02rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .about-card h3::before{content:"";width:20px;height:1px;background:var(--accent)}
@@ -199,10 +199,10 @@ section{padding:88px 0;position:relative}
 .int-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .int-card{
   border:1px solid var(--line);border-radius:14px;padding:26px;
-  background:rgba(16,27,48,.55);
+  background:rgba(255,253,249,.55);
   transition:border-color .25s,transform .25s,background .25s;
 }
-.int-card:hover{border-color:rgba(224,164,88,.45);background:var(--bg3);transform:translateY(-3px)}
+.int-card:hover{border-color:rgba(137,95,71,.45);background:var(--bg3);transform:translateY(-3px)}
 .int-card .idx{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.1em}
 .int-card h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin:10px 0 8px}
 .int-card p{font-size:.9rem;color:var(--muted)}
@@ -211,11 +211,11 @@ section{padding:88px 0;position:relative}
 .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .proj-card{
   border:1px solid var(--line);border-radius:14px;padding:24px 26px;
-  background:rgba(16,27,48,.55);
+  background:rgba(255,253,249,.55);
   display:flex;flex-direction:column;gap:12px;
   transition:border-color .25s,transform .25s,background .25s;
 }
-.proj-card:hover{border-color:rgba(224,164,88,.45);background:var(--bg3);transform:translateY(-3px)}
+.proj-card:hover{border-color:rgba(137,95,71,.45);background:var(--bg3);transform:translateY(-3px)}
 .proj-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .proj-name{font-family:var(--mono);font-size:.95rem;color:var(--accent-ink);word-break:break-all}
 .proj-link{color:var(--faint);transition:color .2s;flex-shrink:0;display:inline-flex}
@@ -223,7 +223,7 @@ section{padding:88px 0;position:relative}
 .proj-desc{font-size:.89rem;color:var(--muted);flex:1}
 .proj-meta{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:.74rem;color:var(--faint)}
 .lang-dot{display:inline-flex;align-items:center;gap:6px}
-.lang-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lang-c,#8C98AD)}
+.lang-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lang-c,#726457)}
 .proj-star{display:inline-flex;align-items:center;gap:4px}
 .forks-note{margin-top:34px;border:1px dashed var(--line-strong);border-radius:14px;padding:20px 24px}
 .forks-note h3{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.06em;margin-bottom:12px}
@@ -259,10 +259,10 @@ section{padding:88px 0;position:relative}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .contact-card{
   border:1px solid var(--line);border-radius:14px;padding:26px;
-  background:rgba(16,27,48,.55);
+  background:rgba(255,253,249,.55);
   display:flex;flex-direction:column;gap:8px;transition:border-color .25s,background .25s;
 }
-.contact-card:hover{border-color:rgba(224,164,88,.45);background:var(--bg3)}
+.contact-card:hover{border-color:rgba(137,95,71,.45);background:var(--bg3)}
 .contact-card .k{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.08em}
 .contact-card .v{font-size:1rem;color:var(--ink);word-break:break-all}
 .contact-card .v a:hover{color:var(--accent-ink)}
@@ -282,7 +282,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 .hero-inner [data-reveal]{transition-delay:calc(var(--i,0)*70ms)}
 
 /* ---------- responsive ---------- */
-@media (max-width:860px){
+@media (max-width:1000px){
   .hero-inner{grid-template-columns:1fr;gap:44px}
   .hero-avatar{order:-1}
   .avatar-ring{width:150px;height:150px}
@@ -291,7 +291,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   .nav-links{
     position:fixed;inset:var(--nav-h) 0 auto 0;
     flex-direction:column;gap:0;align-items:stretch;
-    background:rgba(12,19,34,.97);border-bottom:1px solid var(--line);
+    background:rgba(250,247,240,.97);border-bottom:1px solid var(--line);
     padding:10px 24px 16px;display:none;
   }
   .nav-links.open{display:flex}
@@ -313,7 +313,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 </head>
 
 <body>
-<a href="#main" class="skip" style="position:absolute;left:-9999px">Skip to content</a>
+<a href="#main" class="skip" style="position:absolute;left:-9999px" data-i18n="skip">Skip to content</a>
 
 <!-- ===== nav ===== -->
 <header class="nav">
@@ -323,11 +323,12 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     <ul class="nav-links" id="navLinks">
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#interests" data-i18n="nav.interests">Interests</a></li>
+      <li><a href="./tech-preview/" data-i18n="tech">Tech</a></li>
       <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
       <li><a href="#journey" data-i18n="nav.journey">Journey</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       <li><div class="lang-toggle" role="group" aria-label="Language">
-        <button id="langEn" class="active">EN</button><button id="langZh">中</button>
+        <button lang="en" data-lang="en">EN</button><button lang="zh-CN" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button>
       </div></li>
     </ul>
   </div>
@@ -346,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       <p class="hero-tagline" data-reveal style="--i:4" data-i18n="hero.tagline">Researching LLM, Agents and inference optimization — while building hands-on with MCUs and automation tooling.</p>
       <div class="hero-cta" data-reveal style="--i:5">
         <a class="btn btn-primary" href="#projects" data-i18n="hero.cta1">View Projects</a>
-        <a class="btn btn-ghost" href="https://github.com/YuechuanChen" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn btn-ghost" href="https://github.com/YuechuanChen" target="_blank" rel="noopener" data-i18n="profile">GitHub Profile</a>
       </div>
       <div class="hero-stats" data-reveal style="--i:6">
         <div class="stat"><b data-stat="repos">8</b><span data-i18n="stat.repos">Public repos</span></div>
@@ -366,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <section id="about">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <div class="section-eyebrow">about</div>
+      <div class="section-eyebrow" data-i18n="tag.about">about</div>
       <h2 class="section-title" data-i18n="about.title">About Me</h2>
     </div>
     <div class="about-grid">
@@ -375,7 +376,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
         <p data-i18n="about.p2">I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.</p>
         <p data-i18n="about.p3">I'm actively looking for research opportunities in machine learning, and always open to collaboration.</p>
         <div class="chip-row" style="margin-top:20px">
-          <span class="chip">LLM</span><span class="chip">Agents</span><span class="chip">Inference Optimization</span><span class="chip">PyTorch</span><span class="chip">MCU / ESP32</span>
+          <span class="chip">LLM</span><span class="chip" data-i18n="agents">Agents</span><span class="chip" data-i18n="inference">Inference Optimization</span><span class="chip">PyTorch</span><span class="chip">MCU / ESP32</span>
         </div>
       </div>
       <aside class="about-card" data-reveal>
@@ -395,7 +396,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <section id="interests">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <div class="section-eyebrow">research interests</div>
+      <div class="section-eyebrow" data-i18n="tag.interests">research interests</div>
       <h2 class="section-title" data-i18n="int.title">What I Work On</h2>
       <p class="section-sub" data-i18n="int.sub">Four threads that run through my study and projects.</p>
     </div>
@@ -407,7 +408,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       </article>
       <article class="int-card" data-reveal>
         <div class="idx">02</div>
-        <h3 data-i18n="int.2t">Inference Optimization</h3>
+        <h3 data-i18n="int.2t" data-i18n="inference">Inference Optimization</h3>
         <p data-i18n="int.2d">Making LLM serving faster and cheaper — latency, throughput, and memory-efficient deployment.</p>
       </article>
       <article class="int-card" data-reveal>
@@ -428,7 +429,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <section id="projects">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <div class="section-eyebrow">projects</div>
+      <div class="section-eyebrow" data-i18n="tag.projects">projects</div>
       <h2 class="section-title" data-i18n="proj.title">Selected Projects</h2>
       <p class="section-sub" data-i18n="proj.sub">Original work — learning notes, developer tools and embedded builds.</p>
     </div>
@@ -485,7 +486,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
           <a class="proj-link" href="https://github.com/YuechuanChen/SuperPoint" target="_blank" rel="noopener" aria-label="SuperPoint fork"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
         </div>
         <p class="proj-desc" data-i18n="proj.superpoint">Efficient neural feature detection and description — studied and explored in depth.</p>
-        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#8C98AD">Fork</span><span>2024</span></div>
+        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#726457">Fork</span><span>2024</span></div>
       </article>
 
     </div>
@@ -503,7 +504,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <section id="journey">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <div class="section-eyebrow">journey</div>
+      <div class="section-eyebrow" data-i18n="tag.journey">journey</div>
       <h2 class="section-title" data-i18n="jr.title">Timeline</h2>
       <p class="section-sub" data-i18n="jr.sub">A short history of building, learning and exploring.</p>
     </div>
@@ -546,7 +547,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <section id="contact">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <div class="section-eyebrow">contact</div>
+      <div class="section-eyebrow" data-i18n="tag.contact">contact</div>
       <h2 class="section-title" data-i18n="ct.title">Get in Touch</h2>
       <p class="section-sub" data-i18n="ct.sub">Research collaborations, questions or just saying hi — always welcome.</p>
     </div>
@@ -583,6 +584,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   </div>
 </footer>
 
+<script src="./languages.js"></script>
 <script>
 (function(){
   "use strict";
@@ -590,6 +592,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   /* ===== i18n ===== */
   var I18N = {
     en: {
+      "tech":"Tech","profile":"GitHub Profile","skip":"Skip to content","agents":"Agents","inference":"Inference Optimization",
+      "tag.about":"about","tag.interests":"research interests","tag.projects":"projects","tag.journey":"journey","tag.contact":"contact",
       "nav.about":"About","nav.interests":"Interests","nav.projects":"Projects","nav.journey":"Journey","nav.contact":"Contact",
       "hero.role":"Undergraduate · Microelectronic Engineering @ Sun Yat-sen University",
       "hero.tagline":"Researching LLM, Agents and inference optimization — while building hands-on with MCUs and automation tooling.",
@@ -634,7 +638,45 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "ct.cta":"Send me an email",
       "ft.built":"Built with plain HTML, CSS & JavaScript","ft.top":"Back to top"
     },
+    ja: {
+      "tech":"技術ノート","profile":"GitHub プロフィール","skip":"本文へ","agents":"エージェント","inference":"推論の最適化",
+      "tag.about":"プロフィール","tag.interests":"研究分野","tag.projects":"制作実績","tag.journey":"年表","tag.contact":"お問い合わせ",
+      "nav.about":"自己紹介","nav.interests":"研究テーマ","nav.projects":"プロジェクト","nav.journey":"歩み","nav.contact":"連絡先",
+      "hero.role":"中山大学 マイクロエレクトロニクス科学工学専攻 · 学部生",
+      "hero.tagline":"LLM、AIエージェント、推論の最適化を研究しながら、マイコンや自動化ツールを使った開発にも取り組んでいます。",
+      "hero.cta1":"プロジェクトを見る",
+      "stat.repos":"公開リポジトリ","stat.own":"自主開発","stat.langs":"開発言語","stat.since":"GitHub 登録年",
+      "about.title":"自己紹介",
+      "about.p1":"<b>中山大学でマイクロエレクトロニクス科学工学</b>を専攻しています（2023–2027年）。LLMやAIエージェントの研究からマイコンへの実装まで、AIとハードウェアの両方に取り組んでいます。",
+      "about.p2":"現在は<b>LLMとAIエージェント</b>、特に<b>LLMの推論最適化</b>に注力し、高速かつ低コストでモデルを運用する方法を探っています。機械学習、深層学習、LLMの学習内容をノートにまとめ、実装を通じて検証しています。",
+      "about.p3":"機械学習分野の研究に参加する機会を探しています。共同研究のお誘いも歓迎します。",
+      "about.facts":"基本情報","about.f1k":"学位","about.f1v":"学士（工学）· マイクロエレクトロニクス科学工学",
+      "about.f2k":"大学","about.f2v":"中山大学","about.f3k":"研究分野","about.f3v":"LLM・エージェント・推論最適化","about.f4k":"所在地","about.f4v":"中国・広州",
+      "int.title":"研究テーマ","int.sub":"学習と開発の中心となる四つのテーマです。",
+      "int.1t":"LLMとエージェント","int.1d":"大規模言語モデルの推論、ツール利用、自律的なワークフローを中心に研究しています。",
+      "int.2t":"推論の最適化","int.2d":"LLMの応答時間を短縮し、スループットとメモリ効率を高める方法を探っています。",
+      "int.3t":"機械学習・深層学習の基礎","int.3d":"原理から応用まで、PyTorchを使った実践とノート作りを進めています。",
+      "int.4t":"組み込みAI","int.4d":"ATmega16やESP32など、リソースに制約のあるハードウェアにAIを実装します。",
+      "proj.title":"主なプロジェクト","proj.sub":"学習ノート、開発支援ツール、組み込みシステムの制作例です。",
+      "proj.notes":"機械学習・深層学習・LLMの概念、論文の着想、実装例をまとめたノート。",
+      "proj.mcu":"マイコンを使ったプロジェクトの企画と設計を支援するアシスタント。",
+      "proj.advisor":"海外大学への出願をサポートするCodex / Claude Code向けスキル。",
+      "proj.esp32":"ESP32とTMP102センサーを使った温度ロガー。","proj.atmega":"ATmega16向けの開発作業を支援するツール。",
+      "proj.superpoint":"ニューラルネットワークによる効率的な特徴点検出と特徴記述の研究。","proj.forks":"参考資料とフォーク",
+      "jr.title":"これまでの歩み","jr.sub":"学習と研究、ものづくりの記録です。",
+      "jr.1t":"GitHubに登録","jr.1d":"オープンソースと研究の世界に足を踏み入れました。",
+      "jr.2t":"SuperPoint","jr.2d":"SuperPointの構造を調べ、ニューラルネットワークによる特徴点検出を学びました。",
+      "jr.3t":"Notes","jr.3d":"機械学習、深層学習、LLMの学習ノートを体系的に整理し始めました。",
+      "jr.4t":"二つの支援ツール","jr.4d":"開発と留学出願を支援するMCU_designerとInternational_Admission_Advisorを公開しました。",
+      "jr.5t":"組み込み開発","jr.5d":"ESP32温度ロガーとATmega16開発支援ツールを制作しました。",
+      "jr.6t":"現在","jr.6d":"LLMとエージェントの研究を深めながら、大学院への出願を準備しています。",
+      "ct.title":"連絡先","ct.sub":"共同研究のご相談やご質問など、お気軽にご連絡ください。",
+      "ct.email":"メール","ct.github":"GitHub","ct.loc":"所在地","ct.locv":"中国・広州","ct.status":"近況","ct.statusv":"研究に参加する機会を探しています",
+      "ct.cta":"メールを送る","ft.built":"HTML、CSS、JavaScriptで制作","ft.top":"ページ上部へ"
+    },
     zh: {
+      "tech":"技术库","profile":"GitHub 主页","skip":"跳到正文","agents":"智能体","inference":"推理优化",
+      "tag.about":"个人简介","tag.interests":"研究领域","tag.projects":"项目精选","tag.journey":"时间线","tag.contact":"联系方式",
       "nav.about":"关于","nav.interests":"研究方向","nav.projects":"项目","nav.journey":"历程","nav.contact":"联系",
       "hero.role":"本科生 · 微电子科学与工程 @ 中山大学",
       "hero.tagline":"研究 LLM、Agent 与推理优化——同时用 MCU 和自动化工具动手实践。",
@@ -681,26 +723,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     }
   };
 
-  var curLang = "en";
-  try { curLang = localStorage.getItem("yc-lang") || "en"; } catch(e){}
+  const englishTitle = document.title
+  setupLanguages(lang => {
+    document.title = {en:englishTitle,zh:'Yuechuan Chen · 中山大学 · 微电子科学与工程',ja:'Yuechuan Chen · 中山大学 · マイクロエレクトロニクス科学工学'}[lang]
+    document.getElementById('navBurger').setAttribute('aria-label',{en:'Menu',zh:'菜单',ja:'メニュー'}[lang])
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.innerHTML = I18N[lang][el.dataset.i18n]
+    })
+  })
 
-  function applyLang(lang){
-    curLang = lang;
-    var dict = I18N[lang];
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.querySelectorAll("[data-i18n]").forEach(function(el){
-      var key = el.getAttribute("data-i18n");
-      if (dict[key]) {
-        el.innerHTML = dict[key];
-      }
-    });
-    document.getElementById("langEn").classList.toggle("active", lang === "en");
-    document.getElementById("langZh").classList.toggle("active", lang === "zh");
-    try { localStorage.setItem("yc-lang", lang); } catch(e){}
-  }
-  document.getElementById("langEn").addEventListener("click", function(){ applyLang("en"); });
-  document.getElementById("langZh").addEventListener("click", function(){ applyLang("zh"); });
-  applyLang(curLang);
 
   /* ===== live GitHub stats ===== */
   var fallback = { repos: "8", own: "5", langs: "4" };
