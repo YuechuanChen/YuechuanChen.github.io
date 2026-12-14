@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23FAF7F0'/><text x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23895F47' text-anchor='middle'>YC</text></svg>">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./navigation.css">
 <style>
 :root{
   --bg:#FAF7F0;
@@ -68,19 +69,6 @@ section{padding:88px 0;position:relative}
 .section-sub{color:var(--muted);margin-top:8px;max-width:640px;font-size:.95rem}
 
 /* ---------- nav ---------- */
-.nav{
-  position:fixed;inset:0 0 auto 0;z-index:50;
-  height:var(--nav-h);
-  display:flex;align-items:center;
-  background:rgba(250,247,240,.82);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.nav-inner{display:flex;width:100%;justify-content:safe center;overflow-x:auto}
-.nav-links{display:flex;align-items:stretch;list-style:none;flex:none;min-height:54px}
-.nav-links a{display:flex;align-items:center;height:100%;padding:0 15px;white-space:nowrap;font-size:.86rem;color:var(--muted);border-bottom:2px solid transparent}
-.nav-links a:hover{color:var(--ink)}
-.nav-links a.active{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 main > .lang-toggle{position:absolute;z-index:2;top:calc(var(--nav-h) + 14px);right:max(18px,calc((100% - 1052px) / 2));background:var(--bg)}
 .lang-toggle{
   font-family:var(--mono);font-size:.75rem;

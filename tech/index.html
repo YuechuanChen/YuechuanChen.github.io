@@ -6,20 +6,30 @@
 <title data-en="Tech Notes · Yuechuan Chen" data-ja="技術ノート · Yuechuan Chen">技术知识库 · 个人档案</title>
 <link rel="stylesheet" href="palette.css">
 <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../navigation.css">
 <style>
-body{margin:auto;width:min(900px,90%);background:var(--bg);color:var(--paper);font:16px/1.7 'Noto Sans SC',sans-serif}
-header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding:20px 0}
+body{--nav-h:62px;--ink:var(--paper);--accent-soft:#895f471f;margin:auto;width:min(900px,90%);background:var(--bg);color:var(--paper);font:16px/1.7 'Noto Sans SC',sans-serif}
 a{color:var(--accent)}
-main{padding:55px 0}
+main{padding:calc(var(--nav-h) + 66px) 0 55px;position:relative}
 h1{font:900 clamp(2.25rem,6vw,3.5rem)/1.2 'Noto Serif SC',Georgia,serif;margin:0 0 28px}
 .empty{padding:26px;border:1px solid var(--line);border-radius:14px;background:#fffdf9;color:var(--muted)}
-.lang-toggle{display:flex;overflow:hidden;border:1px solid var(--line);border-radius:30px}
+.lang-toggle{position:absolute;right:0;top:calc(var(--nav-h) + 14px);display:flex;overflow:hidden;border:1px solid var(--line);border-radius:30px}
 button{background:transparent;border:0;padding:6px 12px;color:var(--muted);cursor:pointer;font:13px Consolas,monospace}
 button.active{background:#895f471f;color:var(--accent)}
 </style>
 <body data-theme="sand">
-<header><a href="../" data-en="← Home" data-ja="← ホーム">← 个人主页</a><div class="lang-toggle" role="group"><button lang="en" data-lang="en">EN</button><button lang="zh-CN" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button></div></header>
+<header class="nav">
+<nav class="nav-inner" aria-label="Site">
+<ul class="nav-links">
+<li><a href="../#about" data-en="About" data-ja="自己紹介">关于</a></li>
+<li><a href="../#interests" data-en="Interests" data-ja="研究テーマ">研究方向</a></li>
+<li><a href="./" class="active" aria-current="page" data-en="Tech" data-ja="技術ノート">技术库</a></li>
+<li><a href="../#moments" data-en="Moments" data-ja="日々の記録">日常</a></li>
+</ul>
+</nav>
+</header>
 <main>
+<div class="lang-toggle" role="group"><button lang="en" data-lang="en">EN</button><button lang="zh-CN" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button></div>
 <h1 data-en="Tech Notes" data-ja="技術ノート">技术知识库</h1>
 <p class="empty" data-en="No notes published yet." data-ja="まだノートは公開されていません。">暂无公开笔记。</p>
 </main>
@@ -29,6 +39,7 @@ const translated = document.querySelectorAll('[data-en]')
 for (const el of translated) el.dataset.zh = el.textContent
 setupLanguages(lang => {
   for (const el of translated) el.textContent = el.dataset[lang]
+  document.querySelector('[aria-current="page"]').scrollIntoView({block:'nearest',inline:'nearest'})
 })
 </script>
 </body>
