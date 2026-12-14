@@ -119,7 +119,7 @@ main > .lang-toggle{position:absolute;z-index:2;top:calc(var(--nav-h) + 14px);ri
 .hero-role{font-size:1.02rem;color:var(--muted);max-width:520px;margin-bottom:10px}
 .hero-tagline{font-size:.98rem;color:var(--muted);max-width:540px;margin-bottom:30px}
 main > section[hidden]{display:none}
-main > section:not(.hero){padding-top:calc(var(--nav-h) + 66px);min-height:calc(100svh - 84px)}
+main > section:not(#about){padding-top:calc(var(--nav-h) + 66px);min-height:calc(100svh - 84px)}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
   font-family:var(--mono);font-size:.85rem;
@@ -203,6 +203,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 .moment p{color:var(--muted)}
 .moment > img{display:block;width:min(100%,280px);height:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0}
 .moment time{font-size:.8rem;color:var(--muted)}
+#about{padding:0}
+#interests{scroll-margin-top:var(--nav-h)}
 </style>
 </head>
 
@@ -213,9 +215,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <header class="nav">
   <nav class="wrap nav-inner" aria-label="Site">
     <ul class="nav-links" id="navLinks">
-      <li><a href="#about" data-i18n="nav.about">About</a></li>
-      <li><a href="#interests" data-i18n="nav.interests">Interests</a></li>
-      <li><a href="#tech" data-i18n="tech">Tech</a></li>
+      <li><a href="#about" data-i18n="nav.about">About Me</a></li>
+      <li><a href="#tech" data-i18n="tech">Tech Notes</a></li>
       <li><a href="#moments" data-i18n="nav.moments">Moments</a></li>
 
     </ul>
@@ -228,7 +229,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       </div>
 
 <!-- ===== hero ===== -->
-<section class="hero" id="about">
+<section id="about">
+<div class="hero">
   <div class="wrap hero-inner">
     <div>
       <div class="hero-eyebrow" data-reveal data-i18n="about.title">About Me</div>
@@ -246,9 +248,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       <div class="pcb-tag">SYS<span style="color:var(--faint)">U</span> · 2023–2027</div>
     </div>
   </div>
-</section>
+</div>
 
-<section hidden id="interests">
+<section id="interests">
   <div class="wrap">
     <div class="section-head" data-reveal>
       <div class="section-eyebrow" data-i18n="tag.interests">research interests</div>
@@ -278,6 +280,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       </article>
     </div>
   </div>
+</section>
 </section>
 
 
@@ -328,12 +331,11 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     en: {
       "tech.title": "Tech Notes",
       "tech.empty": "No notes published yet.",
-      "tech": "Tech",
+      "tech": "Tech Notes",
       "skip": "Skip to content",
       "inference": "Inference Optimization",
       "tag.interests": "research interests",
-      "nav.about": "About",
-      "nav.interests": "Interests",
+      "nav.about": "About Me",
       "nav.moments": "Moments",
       "moments.demo": "Posting test. Trying out a short update with an image. This example uses my site avatar.",
       "moments.demo.alt": "Site avatar used as the test image",
@@ -362,7 +364,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "inference": "推論の最適化",
       "tag.interests": "研究分野",
       "nav.about": "自己紹介",
-      "nav.interests": "研究テーマ",
       "nav.moments": "日々の記録",
       "moments.demo": "投稿テストです。短い文章と画像を表示してみました。画像にはこのサイトのプロフィール写真を使っています。",
       "moments.demo.alt": "投稿テストに使用したプロフィール画像",
@@ -386,12 +387,11 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     zh: {
       "tech.title": "技术知识库",
       "tech.empty": "暂无公开笔记。",
-      "tech": "技术库",
+      "tech": "技术笔记",
       "skip": "跳到正文",
       "inference": "推理优化",
       "tag.interests": "研究领域",
-      "nav.about": "关于",
-      "nav.interests": "研究方向",
+      "nav.about": "关于我",
       "nav.moments": "日常",
       "moments.demo": "发布测试。试发一条带图片的短动态，配图用的是本站头像。",
       "moments.demo.alt": "用于发布测试的本站头像",
@@ -452,6 +452,10 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     }
     const current = links.querySelector('[aria-current="page"]')
     current?.scrollIntoView({block:'nearest',inline:'nearest'})
+    if (location.hash === '#interests') {
+      document.getElementById('interests').scrollIntoView({block:'start'})
+      return
+    }
     if (location.hash !== '#main') window.scrollTo({top:0,behavior:'instant'})
   }
   window.addEventListener('hashchange',showPage)
