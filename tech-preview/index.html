@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技术知识库 · 个人档案</title>
+<link rel="stylesheet" href="palette.css">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(1110px,90%);background:var(--bg);color:var(--paper);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+header,.title,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid var(--line);padding:20px 0}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover,b{color:var(--accent)}
+small,time,footer{color:var(--muted);font-size:14px}
+.title{padding:40px 0 32px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.04em;line-height:1.25}
+h1 em{font:italic 0.85em Georgia;color:var(--accent)}
+input{width:300px;max-width:100%;padding:13px 16px;border:1px solid #c9baaa;border-radius:5px;background:#fffdf9;color:inherit;font:inherit}
+main{display:grid;grid-template-columns:1.65fr 1fr;gap:5%}
+h2{font-size:21px;padding:0 0 12px;border-bottom:2px solid var(--paper)}
+h3{font-size:18px;margin:21px 0 10px}
+.group{background:#f1e7da;padding:14px 20px;margin-top:16px}
+.group:nth-of-type(2){background:#e8eade}
+.group h3{margin:0}
+details{border-top:1px solid #40372e24;margin-top:10px;padding-top:10px;scroll-margin-top:24px}
+summary{cursor:pointer}
+details[open] summary{color:var(--accent);font-weight:bold}
+details[open]{padding-bottom:12px}
+p{margin-top:10px;line-height:1.9}
+code{display:block;background:#ffffff80;padding:10px;margin-top:12px;white-space:pre-wrap}
+#updates a{display:block;border-bottom:1px solid var(--line);padding:14px 0}
+#updates small{display:block;font-size:13px}
+#updates a:hover{background:#f4ede3}
+aside h2{margin-top:32px}
+aside h2:first-child{margin:0}
+aside p{font-size:14px;color:var(--muted)}
+aside a[href="#fir"]{color:var(--accent)}
+footer{margin:46px 0 24px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:780px){main{display:block}aside{margin-top:30px}.title{align-items:start;flex-direction:column;padding:26px 0}input{width:100%}.group{padding:14px}.row{flex-wrap:wrap;gap:4px}}
+
+</style>
+<body data-theme="sand">
+<header><a href="../">← 个人主页</a><small>试用版 · 示例课程与笔记</small></header>
+<div class="title"><h1>技术知识库 <em>Tech.</em></h1><input type="search" aria-label="搜索课程和笔记" placeholder="搜索课程、笔记或正文"></div>
+<main>
+<section>
+<h2>专业课程</h2>
+<div class="group">
+<div class="row"><h3>数字信号处理</h3><small>DSP</small></div>
+<details id="sampling" data-date="2026-11-26">
+<summary>第 1 章　采样与混叠</summary>
+
+<p>用 8 kHz 采样率记录 5 kHz 的余弦波，会看到一个 3 kHz 的峰。因为在这些采样点上，两个余弦波的取值完全一样。</p>
+<code>cos(2π × 5n/8) = cos(2π × 3n/8)</code>
+</details>
+<details id="spectrum" data-date="2026-12-05">
+<summary>第 2 章　如何读懂 FFT 的频率轴</summary>
+<p>采样率为 8000 Hz，做 1024 点 FFT，频率间隔就是 8000 ÷ 1024 ≈ 7.81 Hz。从零算起，第 128 个频点对应 1000 Hz。</p>
+</details>
+<details id="fir" data-date="2026-12-12">
+<summary>实验　用 MATLAB 验证 FIR 滤波器</summary>
+<p>把连续五个采样值取平均，再画出幅频响应。观察第一个零点落在哪里。</p>
+<code>fs = 8000;
+b = ones(1,5) / 5;
+freqz(b,1,1024,fs)</code>
+<p>第一个零点在 1600 Hz。把窗口长度改成 10，再观察零点怎样移动。</p>
+</details>
+</div>
+<div class="group">
+<div class="row"><h3>单片机原理与应用</h3><small>AVR</small></div>
+<details id="timer" data-date="2026-12-09">
+<summary>第 1 章　定时器的计数周期</summary>
+<p>8 MHz 时钟经过 64 分频，每次计数需要 8 μs。要得到 1 ms，需要累计 125 次计数。</p>
+</details>
+</div>
+<h2 style="margin-top:30px">独立学习笔记</h2>
+<div class="notes">
+<details id="debug" data-date="2026-12-14">
+<summary>调试手记 · 怎么记录一次偶发故障</summary>
+<p>先记触发条件、预期结果和实际现象。每轮只改变一个条件，把日志和当时的代码版本放在一起，便于下次复现。</p>
+</details>
+</div>
+<p hidden id="empty">没有匹配的笔记，试试其他关键词。</p>
+</section>
+<aside>
+<h2 id="label">最近更新</h2>
+<div id="updates" aria-live="polite"></div>
+<div id="project"><h2>相关项目</h2>
+<h3>音频滤波实验</h3>
+<p>比较滤波前后的频谱，验证移动平均对高频分量的影响。</p>
+<a href="#fir">查看 FIR 实验笔记 →</a>
+</div></aside>
+</main>
+<footer>日期与内容均为示例</footer>
+<script>
+const search = document.querySelector('input')
+const notes = [...document.querySelectorAll('details')].sort((a,b) => b.dataset.date.localeCompare(a.dataset.date))
+
+function render(){
+  const query = search.value.trim().toLowerCase()
+  const list = document.querySelector('#updates')
+  list.replaceChildren()
+  document.querySelector('#label').textContent = query ? '搜索结果' : '最近更新'
+  for(const note of notes){
+    const course = note.parentElement.querySelector('.row')?.textContent || '独立学习笔记'
+    const body = [...note.children].filter(item=>!item.hidden).map(item=>item.textContent).join(' ')
+    note.hidden = !(course + body).toLowerCase().includes(query)
+    if(note.hidden || (!query && list.childElementCount >= 4)) continue
+    const link = document.createElement('a')
+    link.href = '#' + note.id
+    const meta = document.createElement('small')
+    meta.textContent = note.dataset.date + '　' + course
+    link.append(meta,note.querySelector('summary').textContent)
+    list.append(link)
+  }
+  for(const group of document.querySelectorAll('.group,.notes')){
+    group.hidden = !group.querySelector('details:not([hidden])')
+  }
+  for(const heading of document.querySelectorAll('section h2')){
+    heading.hidden = !document.querySelector(heading.nextElementSibling.matches('.notes') ? '.notes:not([hidden])' : '.group:not([hidden])')
+  }
+  document.querySelector('#empty').hidden = list.childElementCount > 0
+}
+function reveal(hash){
+  const note = notes.find(item => '#' + item.id === hash)
+  if(!note) return
+  if(note.hidden){
+    search.value = ''
+    render()
+  }
+  note.open = true
+  note.scrollIntoView()
+}
+search.addEventListener('input',render)
+document.querySelector('aside').addEventListener('click',event=>{
+  const link = event.target.closest('a')
+  if(link) reveal(link.hash)
+})
+window.addEventListener('hashchange',()=>reveal(location.hash))
+render()
+reveal(location.hash)
+</script>
+</body>
+</html>
