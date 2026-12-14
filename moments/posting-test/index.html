@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<link rel="canonical" href="https://yuechuanchen.github.io/moments/posting-test/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Posting test · Moments" data-ja="投稿テスト · 日々の記録">发布测试 · 日常</title>
+<link rel="stylesheet" href="../../tech/palette.css">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../navigation.css">
+<style>
+body{--nav-h:62px;--ink:var(--paper);--accent-soft:#895f471f;margin:auto;width:min(900px,90%);background:var(--bg);color:var(--paper);font:16px/1.7 'Noto Sans SC',sans-serif}
+a{color:var(--accent)}
+main{padding:calc(var(--nav-h) + 66px) 0 55px;position:relative}
+h1{font:900 clamp(2.25rem,6vw,3.5rem)/1.2 'Noto Serif SC',Georgia,serif;margin:0 0 28px}
+.lang-toggle{position:absolute;right:0;top:calc(var(--nav-h) + 14px);display:flex;overflow:hidden;border:1px solid var(--line);border-radius:30px}
+button{background:transparent;border:0;padding:6px 12px;color:var(--muted);cursor:pointer;font:13px Consolas,monospace}
+button.active{background:#895f471f;color:var(--accent)}
+.post{max-width:680px;margin:auto}
+.post h1{margin:18px 0 8px}
+.post time{color:var(--muted);font-size:.85rem}
+.post p{margin:20px 0}
+.post figure{margin:24px 0 0}
+.post img{display:block;width:min(100%,500px);height:auto;border-radius:14px}
+</style>
+<body data-theme="sand">
+<header class="nav">
+<nav class="nav-inner" aria-label="Site">
+<ul class="nav-links">
+<li><a href="../../#about" data-en="About Me" data-ja="自己紹介">关于我</a></li>
+<li><a href="../../#tech" data-en="Tech Notes" data-ja="技術ノート">技术笔记</a></li>
+<li><a href="../../#moments" class="active" aria-current="page" data-en="Moments" data-ja="日々の記録">日常</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<div class="lang-toggle" role="group"><button lang="en" data-lang="en">EN</button><button lang="zh-CN" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button></div>
+<article class="post">
+<a href="../../#moments" data-en="← All moments" data-ja="← 日々の記録一覧">← 返回日常列表</a>
+<h1 data-en="Posting test" data-ja="投稿テスト">发布测试</h1>
+<time datetime="2026-12-14">2026-12-14</time>
+<p data-en="Trying out a short update with an image. This example uses my site avatar." data-ja="短い文章と画像を表示してみました。画像にはこのサイトのプロフィール写真を使っています。">试发一条带图片的短动态，配图用的是本站头像。</p>
+<figure><img src="../../assets/avatar.jpg" width="500" height="500" alt="本站头像" data-alt-en="Site avatar" data-alt-ja="プロフィール画像"></figure>
+</article>
+</main>
+<script src="../../languages.js"></script>
+<script>
+const translated = document.querySelectorAll('[data-en]')
+for (const el of translated) el.dataset.zh = el.textContent
+const photo = document.querySelector('.post img')
+const photoAlt = {zh:photo.alt,en:photo.dataset.altEn,ja:photo.dataset.altJa}
+setupLanguages(lang => {
+  for (const el of translated) el.textContent = el.dataset[lang]
+  photo.alt = photoAlt[lang]
+  document.querySelector('[aria-current="page"]').scrollIntoView({block:'nearest',inline:'nearest'})
+})
+</script>
+</body>
+</html>

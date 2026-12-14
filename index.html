@@ -195,16 +195,10 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 }
 .moments-feed{max-width:620px;margin:0 auto}
 .moments-feed .section-head{margin-bottom:22px}
-.moment{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fffdf9}
-.moment + .moment{margin-top:18px}
-.moment-author{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.moment-author img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.moment-author strong{font-family:var(--serif)}
-.moment p{color:var(--muted)}
-.moment > img{display:block;width:min(100%,280px);height:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0}
-.moment time{font-size:.8rem;color:var(--muted)}
-#about{padding:0}
-#interests{scroll-margin-top:var(--nav-h)}
+.moment-card{display:block;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fffdf9;color:inherit}
+.moment-card:hover{border-color:var(--accent)}
+.moment-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}
+.moment-card h3{padding:16px 20px;font-family:var(--serif)}
 </style>
 </head>
 
@@ -291,14 +285,11 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       <div class="section-head">
         <h2 class="section-title" data-i18n="nav.moments">Moments</h2>
       </div>
-      <article class="moment">
-        <div class="moment-author">
-          <img src="assets/avatar.jpg" alt="" width="42" height="42">
-          <strong>Yuechuan Chen</strong>
-        </div>
-        <p data-i18n="moments.demo">Posting test. Trying out a short update with an image. This example uses my site avatar.</p>
-        <img src="assets/avatar.jpg" width="280" height="280" alt="Image used in the posting test" data-i18n-alt="moments.demo.alt">
-        <time datetime="2026-12-14">2026-12-14</time>
+      <article>
+        <a class="moment-card" href="./moments/posting-test/">
+          <img src="assets/avatar.jpg" width="640" height="360" alt="">
+          <h3 data-i18n="moments.demo.title">Posting test</h3>
+        </a>
       </article>
     </div>
   </div>
@@ -337,8 +328,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "tag.interests": "research interests",
       "nav.about": "About Me",
       "nav.moments": "Moments",
-      "moments.demo": "Posting test. Trying out a short update with an image. This example uses my site avatar.",
-      "moments.demo.alt": "Site avatar used as the test image",
+      "moments.demo.title": "Posting test",
       "about.title": "About Me",
       "about.p1": "I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM & Agent research to MCU-level engineering.",
       "about.p2": "I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.",
@@ -364,8 +354,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "tag.interests": "研究分野",
       "nav.about": "自己紹介",
       "nav.moments": "日々の記録",
-      "moments.demo": "投稿テストです。短い文章と画像を表示してみました。画像にはこのサイトのプロフィール写真を使っています。",
-      "moments.demo.alt": "投稿テストに使用したプロフィール画像",
+      "moments.demo.title": "投稿テスト",
       "about.title": "自己紹介",
       "about.p1": "<b>中山大学でマイクロエレクトロニクス科学工学</b>を専攻しています（2023–2027年）。LLMやAIエージェントの研究からマイコンへの実装まで、AIとハードウェアの両方に取り組んでいます。",
       "about.p2": "現在は<b>LLMとAIエージェント</b>、特に<b>LLMの推論最適化</b>に注力し、高速かつ低コストでモデルを運用する方法を探っています。機械学習、深層学習、LLMの学習内容をノートにまとめ、実装を通じて検証しています。",
@@ -391,8 +380,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "tag.interests": "研究领域",
       "nav.about": "关于我",
       "nav.moments": "日常",
-      "moments.demo": "发布测试。试发一条带图片的短动态，配图用的是本站头像。",
-      "moments.demo.alt": "用于发布测试的本站头像",
+      "moments.demo.title": "发布测试",
       "about.title": "关于我",
       "about.p1": "我是<b>中山大学微电子科学与工程</b>专业本科生（2023–2027）。我的工作处在智能系统与硬件的交汇处——从 LLM 与 Agent 研究，到 MCU 层面的工程实践。",
       "about.p2": "目前专注于 <b>LLM 与 Agent</b>，尤其关注 <b>LLM 推理优化</b>——让大模型更快、更省地部署。我把所学整理成 ML/DL/LLM 学习笔记，并动手验证想法。",
@@ -416,9 +404,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   setupLanguages(lang => {
   updateTechLibrary(lang)
     document.title = {en:englishTitle,zh:'Yuechuan Chen · 中山大学 · 微电子科学与工程',ja:'Yuechuan Chen · 中山大学 · マイクロエレクトロニクス科学工学'}[lang]
-    for (const image of document.querySelectorAll('[data-i18n-alt]')) {
-      image.alt = I18N[lang][image.dataset.i18nAlt]
-    }
     document.querySelectorAll('[data-i18n]').forEach(el => {
       el.innerHTML = I18N[lang][el.dataset.i18n]
     })
