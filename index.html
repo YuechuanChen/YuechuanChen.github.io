@@ -161,6 +161,7 @@ main > section:not(.hero){padding-top:calc(var(--nav-h) + 66px);min-height:calc(
 }
 
 /* ---------- about ---------- */
+.about-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .about-text p{color:var(--muted);margin-bottom:16px;font-size:.97rem}
 .about-text p b{color:var(--ink);font-weight:500}
 /* ---------- interests ---------- */
@@ -174,59 +175,6 @@ main > section:not(.hero){padding-top:calc(var(--nav-h) + 66px);min-height:calc(
 .int-card .idx{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.1em}
 .int-card h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin:10px 0 8px}
 .int-card p{font-size:.9rem;color:var(--muted)}
-
-/* ---------- projects ---------- */
-.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.proj-card{
-  border:1px solid var(--line);border-radius:14px;padding:24px 26px;
-  background:rgba(255,253,249,.55);
-  display:flex;flex-direction:column;gap:12px;
-  transition:border-color .25s,transform .25s,background .25s;
-}
-.proj-card:hover{border-color:rgba(137,95,71,.45);background:var(--bg3);transform:translateY(-3px)}
-.proj-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.proj-name{font-family:var(--mono);font-size:.95rem;color:var(--accent-ink);word-break:break-all}
-.proj-link{color:var(--faint);transition:color .2s;flex-shrink:0;display:inline-flex}
-.proj-card:hover .proj-link{color:var(--accent)}
-.proj-desc{font-size:.89rem;color:var(--muted);flex:1}
-.proj-meta{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:.74rem;color:var(--faint)}
-.lang-dot{display:inline-flex;align-items:center;gap:6px}
-.lang-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lang-c,#726457)}
-.proj-star{display:inline-flex;align-items:center;gap:4px}
-.forks-note{margin-top:34px;border:1px dashed var(--line-strong);border-radius:14px;padding:20px 24px}
-.forks-note h3{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.06em;margin-bottom:12px}
-.fork-row{display:flex;flex-wrap:wrap;gap:10px}
-.fork-chip{
-  font-family:var(--mono);font-size:.76rem;color:var(--muted);
-  border:1px solid var(--line);border-radius:8px;padding:7px 13px;
-  display:inline-flex;gap:8px;align-items:center;transition:all .2s;
-}
-.fork-chip:hover{color:var(--accent-ink);border-color:var(--accent)}
-.fork-chip .tag{color:var(--faint);font-size:.68rem}
-
-.moments-feed{max-width:640px;margin:0 auto}
-.moments-feed .section-head{text-align:left;margin-bottom:24px}
-.moment{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fffdf9}
-.moment + .moment{margin-top:18px}
-.moment-author{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.moment-author img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.moment-author strong{font-family:var(--serif)}
-.moment p{color:var(--muted)}
-.moment > img{display:block;width:100%;border-radius:12px;margin-top:14px}
-.moment time{font-size:.8rem;color:var(--muted)}
-/* ---------- contact ---------- */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.contact-card{
-  border:1px solid var(--line);border-radius:14px;padding:26px;
-  background:rgba(255,253,249,.55);
-  display:flex;flex-direction:column;gap:8px;transition:border-color .25s,background .25s;
-}
-.contact-card:hover{border-color:rgba(137,95,71,.45);background:var(--bg3)}
-.contact-card .k{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.08em}
-.contact-card .v{font-size:1rem;color:var(--ink);word-break:break-all}
-.contact-card .v a:hover{color:var(--accent-ink)}
-.contact-cta{margin-top:22px}
-.contact-cta .btn{width:100%;justify-content:center;padding:15px}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
@@ -245,7 +193,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   .hero-inner{grid-template-columns:1fr;gap:44px}
   .hero-avatar{order:-1}
   .avatar-ring{width:150px;height:150px}
-  .int-grid,.proj-grid,.contact-grid{grid-template-columns:1fr}
+  .int-grid{grid-template-columns:1fr}
 }
 @media (max-width:520px){
   section{padding:64px 0}
@@ -268,10 +216,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     <ul class="nav-links" id="navLinks">
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#interests" data-i18n="nav.interests">Interests</a></li>
-      <li><a href="./tech-preview/" data-i18n="tech">Tech</a></li>
-      <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="./tech/" data-i18n="tech">Tech</a></li>
       <li><a href="#moments" data-i18n="nav.moments">Moments</a></li>
-      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
 
     </ul>
   </nav>
@@ -293,6 +239,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
         <p data-i18n="about.p1">I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM &amp; Agent research to MCU-level engineering.</p>
         <p data-i18n="about.p2">I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.</p>
         <p data-i18n="about.p3">I'm actively looking for research opportunities in machine learning, and always open to collaboration.</p>
+        <div class="about-links"><a class="btn btn-primary" href="mailto:chenych227@mail2.sysu.edu.cn" data-i18n="ct.cta">Send me an email</a><a class="btn btn-ghost" href="https://github.com/YuechuanChen?tab=repositories">GitHub</a></div>
       </div>
     </div>
     <div class="hero-avatar" data-reveal style="--i:2">
@@ -334,80 +281,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   </div>
 </section>
 
-<!-- ===== projects ===== -->
-<section hidden id="projects">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <div class="section-eyebrow" data-i18n="tag.projects">projects</div>
-      <h2 class="section-title" data-i18n="proj.title">Selected Projects</h2>
-      <p class="section-sub" data-i18n="proj.sub">Original work — learning notes, developer tools and embedded builds.</p>
-    </div>
-    <div class="proj-grid">
 
-      <article class="proj-card" data-reveal>
-        <div class="proj-top">
-          <span class="proj-name">Notes</span>
-          <a class="proj-link" href="https://github.com/YuechuanChen/Notes" target="_blank" rel="noopener" aria-label="Notes repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
-        </div>
-        <p class="proj-desc" data-i18n="proj.notes">Structured notes for ML/DL and LLM — concepts, paper ideas and hands-on practice.</p>
-        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#A8C7E0">Markdown</span><span>2026</span></div>
-      </article>
-
-      <article class="proj-card" data-reveal>
-        <div class="proj-top">
-          <span class="proj-name">MCU_designer</span>
-          <a class="proj-link" href="https://github.com/YuechuanChen/MCU_designer" target="_blank" rel="noopener" aria-label="MCU_designer repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
-        </div>
-        <p class="proj-desc" data-i18n="proj.mcu">A powerful and knowledgeable MCU project design assistant for planning microcontroller-based builds.</p>
-        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#5D6FB0">C</span><span>2026</span></div>
-      </article>
-
-      <article class="proj-card" data-reveal>
-        <div class="proj-top">
-          <span class="proj-name">International_Admission_Advisor</span>
-          <a class="proj-link" href="https://github.com/YuechuanChen/International_Admission_Advisor" target="_blank" rel="noopener" aria-label="International_Admission_Advisor repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
-        </div>
-        <p class="proj-desc" data-i18n="proj.advisor">A CodeX / Claude Code skill — your personal graduate-admission advisor.</p>
-        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#E8B339">Python</span><span>2026</span></div>
-      </article>
-
-      <article class="proj-card" data-reveal>
-        <div class="proj-top">
-          <span class="proj-name">ESP32_TMP102_TempRecorder</span>
-          <a class="proj-link" href="https://github.com/YuechuanChen/ESP32_TMP102_TempRecorder" target="_blank" rel="noopener" aria-label="ESP32_TMP102_TempRecorder repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
-        </div>
-        <p class="proj-desc" data-i18n="proj.esp32">An ESP32-based temperature recorder built around the TMP102 sensor.</p>
-        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#D9B53C">JavaScript</span><span>2026</span></div>
-      </article>
-
-      <article class="proj-card" data-reveal>
-        <div class="proj-top">
-          <span class="proj-name">ATMEGA16-ASSISTANT</span>
-          <a class="proj-link" href="https://github.com/YuechuanChen/ATMEGA16-ASSISTANT" target="_blank" rel="noopener" aria-label="ATMEGA16-ASSISTANT repo"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
-        </div>
-        <p class="proj-desc" data-i18n="proj.atmega">An assistant project for the ATmega16 MCU development workflow.</p>
-        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#5D6FB0">C</span><span class="proj-star"><svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l2 4.1 4.5.6-3.3 3.1.8 4.4L8 11.5l-4 2.2.8-4.4L1.5 6.2l4.5-.6z"/></svg>1</span><span>2026</span></div>
-      </article>
-
-      <article class="proj-card" data-reveal>
-        <div class="proj-top">
-          <span class="proj-name">SuperPoint</span>
-          <a class="proj-link" href="https://github.com/YuechuanChen/SuperPoint" target="_blank" rel="noopener" aria-label="SuperPoint fork"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M10 2h4v4M13.5 2.5 8 8"/></svg></a>
-        </div>
-        <p class="proj-desc" data-i18n="proj.superpoint">Efficient neural feature detection and description — studied and explored in depth.</p>
-        <div class="proj-meta"><span class="lang-dot" style="--lang-c:#726457">Fork</span><span>2024</span></div>
-      </article>
-
-    </div>
-    <div class="forks-note" data-reveal>
-      <h3 data-i18n="proj.forks">More references &amp; forks</h3>
-      <div class="fork-row">
-        <a class="fork-chip" href="https://github.com/YuechuanChen/pytorch" target="_blank" rel="noopener">pytorch <span class="tag">pytorch/pytorch</span></a>
-        <a class="fork-chip" href="https://github.com/YuechuanChen/better-genshin-impact" target="_blank" rel="noopener">better-genshin-impact <span class="tag">BetterGI · C#</span></a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section hidden id="moments">
   <div class="wrap">
@@ -426,44 +300,14 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   </div>
 </section>
 
-<!-- ===== contact ===== -->
-<section hidden id="contact">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <div class="section-eyebrow" data-i18n="tag.contact">contact</div>
-      <h2 class="section-title" data-i18n="ct.title">Get in Touch</h2>
-      <p class="section-sub" data-i18n="ct.sub">Research collaborations, questions or just saying hi — always welcome.</p>
-    </div>
-    <div class="contact-grid" data-reveal>
-      <div class="contact-card">
-        <span class="k" data-i18n="ct.email">Email</span>
-        <span class="v"><a href="mailto:chenych227@mail2.sysu.edu.cn">chenych227@mail2.sysu.edu.cn</a></span>
-      </div>
-      <div class="contact-card">
-        <span class="k" data-i18n="ct.github">GitHub</span>
-        <span class="v"><a href="https://github.com/YuechuanChen" target="_blank" rel="noopener">github.com/YuechuanChen</a></span>
-      </div>
-      <div class="contact-card">
-        <span class="k" data-i18n="ct.loc">Location</span>
-        <span class="v" data-i18n="ct.locv">Guangzhou, China</span>
-      </div>
-      <div class="contact-card">
-        <span class="k" data-i18n="ct.status">Status</span>
-        <span class="v" data-i18n="ct.statusv">Open to research opportunities</span>
-      </div>
-    </div>
-    <div class="contact-cta" data-reveal>
-      <a class="btn btn-primary" href="mailto:chenych227@mail2.sysu.edu.cn" data-i18n="ct.cta">Send me an email</a>
-    </div>
-  </div>
-</section>
+
 
 </main>
 
 <footer>
   <div class="wrap footer-inner">
     <p>© <span id="year">2026</span> Yuechuan Chen · <span data-i18n="ft.built">Built with plain HTML, CSS &amp; JavaScript</span></p>
-    <a class="footer-top" href="https://github.com/YuechuanChen" data-i18n="profile">GitHub Profile</a>
+
   </div>
 </footer>
 
@@ -475,111 +319,82 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   /* ===== i18n ===== */
   var I18N = {
     en: {
-      "tech":"Tech","profile":"GitHub Profile","skip":"Skip to content","agents":"Agents","inference":"Inference Optimization",
-      "tag.about":"about","tag.interests":"research interests","tag.projects":"projects","tag.contact":"contact",
-      "nav.about":"About","nav.interests":"Interests","nav.projects":"Projects","nav.moments":"Moments","moments.empty":"No posts yet.","nav.contact":"Contact",
-      "hero.role":"Undergraduate · Microelectronic Engineering @ Sun Yat-sen University",
-      "hero.tagline":"Researching LLM, Agents and inference optimization — while building hands-on with MCUs and automation tooling.",
-      "hero.cta1":"View Projects",
-      "stat.repos":"Public repos","stat.own":"Original projects","stat.langs":"Languages","stat.since":"On GitHub since",
-      "about.title":"About Me",
-      "about.p1":"I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM & Agent research to MCU-level engineering.",
-      "about.p2":"I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.",
-      "about.p3":"I'm actively looking for research opportunities in machine learning, and always open to collaboration.",
-      "about.facts":"Fast Facts",
-      "about.f1k":"Degree","about.f1v":"B.Eng. Microelectronic Engineering",
-      "about.f2k":"University","about.f2v":"Sun Yat-sen University",
-      "about.f3k":"Focus","about.f3v":"LLM · Agents · Inference Optimization",
-      "about.f4k":"Location","about.f4v":"Guangzhou, China",
-      "int.title":"What I Work On",
-      "int.sub":"Four threads that run through my study and projects.",
-      "int.1t":"LLM & Agents","int.1d":"Large language models, reasoning, tool use and autonomous workflows — my current core focus.",
-      "int.2t":"Inference Optimization","int.2d":"Making LLM serving faster and cheaper — latency, throughput, and memory-efficient deployment.",
-      "int.3t":"ML / DL Foundations","int.3d":"Structured notes and hands-on practice with PyTorch — from fundamentals to applied systems.",
-      "int.4t":"Embedded AI","int.4d":"Bringing intelligence to constrained hardware — ATmega16, ESP32 and beyond.",
-      "proj.title":"Selected Projects",
-      "proj.sub":"Original work — learning notes, developer tools and embedded builds.",
-      "proj.notes":"Structured notes for ML/DL and LLM — concepts, paper ideas and hands-on practice.",
-      "proj.mcu":"A powerful and knowledgeable MCU project design assistant for planning microcontroller-based builds.",
-      "proj.advisor":"A CodeX / Claude Code skill — your personal graduate-admission advisor.",
-      "proj.esp32":"An ESP32-based temperature recorder built around the TMP102 sensor.",
-      "proj.atmega":"An assistant project for the ATmega16 MCU development workflow.",
-      "proj.superpoint":"Efficient neural feature detection and description — studied and explored in depth.",
-      "proj.forks":"More references & forks",
-      "ct.title":"Get in Touch",
-      "ct.sub":"Research collaborations, questions or just saying hi — always welcome.",
-      "ct.email":"Email","ct.github":"GitHub","ct.loc":"Location","ct.locv":"Guangzhou, China",
-      "ct.status":"Status","ct.statusv":"Open to research opportunities",
-      "ct.cta":"Send me an email",
-      "ft.built":"Built with plain HTML, CSS & JavaScript","ft.top":"Back to top"
+      "tech": "Tech",
+      "skip": "Skip to content",
+      "inference": "Inference Optimization",
+      "tag.interests": "research interests",
+      "nav.about": "About",
+      "nav.interests": "Interests",
+      "nav.moments": "Moments",
+      "moments.empty": "No posts yet.",
+      "about.title": "About Me",
+      "about.p1": "I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM & Agent research to MCU-level engineering.",
+      "about.p2": "I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.",
+      "about.p3": "I'm actively looking for research opportunities in machine learning, and always open to collaboration.",
+      "int.title": "What I Work On",
+      "int.sub": "Four threads that run through my study and projects.",
+      "int.1t": "LLM & Agents",
+      "int.1d": "Large language models, reasoning, tool use and autonomous workflows — my current core focus.",
+      "int.2t": "Inference Optimization",
+      "int.2d": "Making LLM serving faster and cheaper — latency, throughput, and memory-efficient deployment.",
+      "int.3t": "ML / DL Foundations",
+      "int.3d": "Structured notes and hands-on practice with PyTorch — from fundamentals to applied systems.",
+      "int.4t": "Embedded AI",
+      "int.4d": "Bringing intelligence to constrained hardware — ATmega16, ESP32 and beyond.",
+      "ct.cta": "Send me an email",
+      "ft.built": "Built with plain HTML, CSS & JavaScript"
     },
     ja: {
-      "tech":"技術ノート","profile":"GitHub プロフィール","skip":"本文へ","agents":"エージェント","inference":"推論の最適化",
-      "tag.about":"プロフィール","tag.interests":"研究分野","tag.projects":"制作実績","tag.contact":"お問い合わせ",
-      "nav.about":"自己紹介","nav.interests":"研究テーマ","nav.projects":"プロジェクト","nav.moments":"日々の記録","moments.empty":"まだ投稿はありません。","nav.contact":"連絡先",
-      "hero.role":"中山大学 マイクロエレクトロニクス科学工学専攻 · 学部生",
-      "hero.tagline":"LLM、AIエージェント、推論の最適化を研究しながら、マイコンや自動化ツールを使った開発にも取り組んでいます。",
-      "hero.cta1":"プロジェクトを見る",
-      "stat.repos":"公開リポジトリ","stat.own":"自主開発","stat.langs":"開発言語","stat.since":"GitHub 登録年",
-      "about.title":"自己紹介",
-      "about.p1":"<b>中山大学でマイクロエレクトロニクス科学工学</b>を専攻しています（2023–2027年）。LLMやAIエージェントの研究からマイコンへの実装まで、AIとハードウェアの両方に取り組んでいます。",
-      "about.p2":"現在は<b>LLMとAIエージェント</b>、特に<b>LLMの推論最適化</b>に注力し、高速かつ低コストでモデルを運用する方法を探っています。機械学習、深層学習、LLMの学習内容をノートにまとめ、実装を通じて検証しています。",
-      "about.p3":"機械学習分野の研究に参加する機会を探しています。共同研究のお誘いも歓迎します。",
-      "about.facts":"基本情報","about.f1k":"学位","about.f1v":"学士（工学）· マイクロエレクトロニクス科学工学",
-      "about.f2k":"大学","about.f2v":"中山大学","about.f3k":"研究分野","about.f3v":"LLM・エージェント・推論最適化","about.f4k":"所在地","about.f4v":"中国・広州",
-      "int.title":"研究テーマ","int.sub":"学習と開発の中心となる四つのテーマです。",
-      "int.1t":"LLMとエージェント","int.1d":"大規模言語モデルの推論、ツール利用、自律的なワークフローを中心に研究しています。",
-      "int.2t":"推論の最適化","int.2d":"LLMの応答時間を短縮し、スループットとメモリ効率を高める方法を探っています。",
-      "int.3t":"機械学習・深層学習の基礎","int.3d":"原理から応用まで、PyTorchを使った実践とノート作りを進めています。",
-      "int.4t":"組み込みAI","int.4d":"ATmega16やESP32など、リソースに制約のあるハードウェアにAIを実装します。",
-      "proj.title":"主なプロジェクト","proj.sub":"学習ノート、開発支援ツール、組み込みシステムの制作例です。",
-      "proj.notes":"機械学習・深層学習・LLMの概念、論文の着想、実装例をまとめたノート。",
-      "proj.mcu":"マイコンを使ったプロジェクトの企画と設計を支援するアシスタント。",
-      "proj.advisor":"海外大学への出願をサポートするCodex / Claude Code向けスキル。",
-      "proj.esp32":"ESP32とTMP102センサーを使った温度ロガー。","proj.atmega":"ATmega16向けの開発作業を支援するツール。",
-      "proj.superpoint":"ニューラルネットワークによる効率的な特徴点検出と特徴記述の研究。","proj.forks":"参考資料とフォーク",
-      "ct.title":"連絡先","ct.sub":"共同研究のご相談やご質問など、お気軽にご連絡ください。",
-      "ct.email":"メール","ct.github":"GitHub","ct.loc":"所在地","ct.locv":"中国・広州","ct.status":"近況","ct.statusv":"研究に参加する機会を探しています",
-      "ct.cta":"メールを送る","ft.built":"HTML、CSS、JavaScriptで制作","ft.top":"ページ上部へ"
+      "tech": "技術ノート",
+      "skip": "本文へ",
+      "inference": "推論の最適化",
+      "tag.interests": "研究分野",
+      "nav.about": "自己紹介",
+      "nav.interests": "研究テーマ",
+      "nav.moments": "日々の記録",
+      "moments.empty": "まだ投稿はありません。",
+      "about.title": "自己紹介",
+      "about.p1": "<b>中山大学でマイクロエレクトロニクス科学工学</b>を専攻しています（2023–2027年）。LLMやAIエージェントの研究からマイコンへの実装まで、AIとハードウェアの両方に取り組んでいます。",
+      "about.p2": "現在は<b>LLMとAIエージェント</b>、特に<b>LLMの推論最適化</b>に注力し、高速かつ低コストでモデルを運用する方法を探っています。機械学習、深層学習、LLMの学習内容をノートにまとめ、実装を通じて検証しています。",
+      "about.p3": "機械学習分野の研究に参加する機会を探しています。共同研究のお誘いも歓迎します。",
+      "int.title": "研究テーマ",
+      "int.sub": "学習と開発の中心となる四つのテーマです。",
+      "int.1t": "LLMとエージェント",
+      "int.1d": "大規模言語モデルの推論、ツール利用、自律的なワークフローを中心に研究しています。",
+      "int.2t": "推論の最適化",
+      "int.2d": "LLMの応答時間を短縮し、スループットとメモリ効率を高める方法を探っています。",
+      "int.3t": "機械学習・深層学習の基礎",
+      "int.3d": "原理から応用まで、PyTorchを使った実践とノート作りを進めています。",
+      "int.4t": "組み込みAI",
+      "int.4d": "ATmega16やESP32など、リソースに制約のあるハードウェアにAIを実装します。",
+      "ct.cta": "メールを送る",
+      "ft.built": "HTML、CSS、JavaScriptで制作"
     },
     zh: {
-      "tech":"技术库","profile":"GitHub 主页","skip":"跳到正文","agents":"智能体","inference":"推理优化",
-      "tag.about":"个人简介","tag.interests":"研究领域","tag.projects":"项目精选","tag.contact":"联系方式",
-      "nav.about":"关于","nav.interests":"研究方向","nav.projects":"项目","nav.moments":"日常","moments.empty":"还没有发布动态。","nav.contact":"联系",
-      "hero.role":"本科生 · 微电子科学与工程 @ 中山大学",
-      "hero.tagline":"研究 LLM、Agent 与推理优化——同时用 MCU 和自动化工具动手实践。",
-      "hero.cta1":"查看项目",
-      "stat.repos":"公开仓库","stat.own":"原创项目","stat.langs":"编程语言","stat.since":"加入 GitHub",
-      "about.title":"关于我",
-      "about.p1":"我是<b>中山大学微电子科学与工程</b>专业本科生（2023–2027）。我的工作处在智能系统与硬件的交汇处——从 LLM 与 Agent 研究，到 MCU 层面的工程实践。",
-      "about.p2":"目前专注于 <b>LLM 与 Agent</b>，尤其关注 <b>LLM 推理优化</b>——让大模型更快、更省地部署。我把所学整理成 ML/DL/LLM 学习笔记，并动手验证想法。",
-      "about.p3":"正在寻找机器学习方向的研究机会，也欢迎各类合作。",
-      "about.facts":"基本信息",
-      "about.f1k":"学位","about.f1v":"工学学士 · 微电子科学与工程",
-      "about.f2k":"学校","about.f2v":"中山大学",
-      "about.f3k":"方向","about.f3v":"LLM · Agent · 推理优化",
-      "about.f4k":"所在地","about.f4v":"中国 · 广州",
-      "int.title":"研究方向",
-      "int.sub":"贯穿我学习与项目的四条主线。",
-      "int.1t":"LLM 与 Agent","int.1d":"大语言模型、推理、工具调用与自主工作流——当前的核心方向。",
-      "int.2t":"推理优化","int.2d":"让 LLM 服务更快、更省——延迟、吞吐与内存高效的部署方案。",
-      "int.3t":"ML / DL 基础","int.3d":"用 PyTorch 做系统化笔记与实践——从原理到应用。",
-      "int.4t":"嵌入式 AI","int.4d":"把智能带到资源受限的硬件上——ATmega16、ESP32 等。",
-      "proj.title":"代表项目",
-      "proj.sub":"原创工作——学习笔记、开发者工具与嵌入式实践。",
-      "proj.notes":"ML/DL 与 LLM 的系统化笔记——概念、论文思路与动手实践。",
-      "proj.mcu":"功能强大的 MCU 项目设计助手，辅助规划单片机项目。",
-      "proj.advisor":"CodeX / Claude Code 技能——你的个人留学申请顾问。",
-      "proj.esp32":"基于 ESP32 与 TMP102 传感器的温度记录器。",
-      "proj.atmega":"面向 ATmega16 单片机开发流程的辅助项目。",
-      "proj.superpoint":"高效神经特征检测与描述——深入研究与探索。",
-      "proj.forks":"更多参考与 fork",
-      "ct.title":"联系我",
-      "ct.sub":"研究合作、问题交流或打个招呼——都欢迎。",
-      "ct.email":"邮箱","ct.github":"GitHub","ct.loc":"所在地","ct.locv":"中国 · 广州",
-      "ct.status":"状态","ct.statusv":"寻找研究机会",
-      "ct.cta":"给我发邮件",
-      "ft.built":"用纯 HTML、CSS 与 JavaScript 构建","ft.top":"回到顶部"
+      "tech": "技术库",
+      "skip": "跳到正文",
+      "inference": "推理优化",
+      "tag.interests": "研究领域",
+      "nav.about": "关于",
+      "nav.interests": "研究方向",
+      "nav.moments": "日常",
+      "moments.empty": "还没有发布动态。",
+      "about.title": "关于我",
+      "about.p1": "我是<b>中山大学微电子科学与工程</b>专业本科生（2023–2027）。我的工作处在智能系统与硬件的交汇处——从 LLM 与 Agent 研究，到 MCU 层面的工程实践。",
+      "about.p2": "目前专注于 <b>LLM 与 Agent</b>，尤其关注 <b>LLM 推理优化</b>——让大模型更快、更省地部署。我把所学整理成 ML/DL/LLM 学习笔记，并动手验证想法。",
+      "about.p3": "正在寻找机器学习方向的研究机会，也欢迎各类合作。",
+      "int.title": "研究方向",
+      "int.sub": "贯穿我学习与项目的四条主线。",
+      "int.1t": "LLM 与 Agent",
+      "int.1d": "大语言模型、推理、工具调用与自主工作流——当前的核心方向。",
+      "int.2t": "推理优化",
+      "int.2d": "让 LLM 服务更快、更省——延迟、吞吐与内存高效的部署方案。",
+      "int.3t": "ML / DL 基础",
+      "int.3d": "用 PyTorch 做系统化笔记与实践——从原理到应用。",
+      "int.4t": "嵌入式 AI",
+      "int.4d": "把智能带到资源受限的硬件上——ATmega16、ESP32 等。",
+      "ct.cta": "给我发邮件",
+      "ft.built": "用纯 HTML、CSS 与 JavaScript 构建"
     }
   };
 
