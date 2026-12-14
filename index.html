@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./navigation.css">
+<link rel="stylesheet" href="./tech-library.css">
 <style>
 :root{
   --bg:#FAF7F0;
@@ -192,7 +193,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   [data-reveal]{opacity:1;transform:none;transition:none}
   *{transition:none!important}
 }
-.tech-empty{border:1px solid var(--line);border-radius:14px;background:#fffdf9;padding:26px;color:var(--muted)}
 .moments-feed{max-width:620px;margin:0 auto}
 .moments-feed .section-head{margin-bottom:22px}
 .moment{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fffdf9}
@@ -309,7 +309,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <section hidden id="tech">
   <div class="wrap">
     <div class="section-head"><h2 class="section-title" data-i18n="tech.title">Tech Notes</h2></div>
-    <p class="tech-empty" data-i18n="tech.empty">No notes published yet.</p>
+    <div data-tech-library></div>
   </div>
 </section>
 </main>
@@ -322,6 +322,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 </footer>
 
 <script src="./languages.js"></script>
+<script src="./tech-library.js"></script>
 <script>
 (function(){
   "use strict";
@@ -330,7 +331,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   var I18N = {
     en: {
       "tech.title": "Tech Notes",
-      "tech.empty": "No notes published yet.",
       "tech": "Tech Notes",
       "skip": "Skip to content",
       "inference": "Inference Optimization",
@@ -358,7 +358,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     },
     ja: {
       "tech.title": "技術ノート",
-      "tech.empty": "まだノートは公開されていません。",
       "tech": "技術ノート",
       "skip": "本文へ",
       "inference": "推論の最適化",
@@ -386,7 +385,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     },
     zh: {
       "tech.title": "技术知识库",
-      "tech.empty": "暂无公开笔记。",
       "tech": "技术笔记",
       "skip": "跳到正文",
       "inference": "推理优化",
@@ -416,6 +414,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 
   const englishTitle = document.title
   setupLanguages(lang => {
+  updateTechLibrary(lang)
     document.title = {en:englishTitle,zh:'Yuechuan Chen · 中山大学 · 微电子科学与工程',ja:'Yuechuan Chen · 中山大学 · マイクロエレクトロニクス科学工学'}[lang]
     for (const image of document.querySelectorAll('[data-i18n-alt]')) {
       image.alt = I18N[lang][image.dataset.i18nAlt]
