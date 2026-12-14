@@ -76,13 +76,12 @@ section{padding:88px 0;position:relative}
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
-.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%}
-.nav-brand{font-family:var(--mono);font-size:.95rem;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
-.nav-brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(137,95,71,.8)}
-.nav-links{display:flex;align-items:center;gap:18px;list-style:none}
-.nav-links a{font-size:.86rem;color:var(--muted);transition:color .2s}
+.nav-inner{display:flex;width:100%;justify-content:safe center;overflow-x:auto}
+.nav-links{display:flex;align-items:stretch;list-style:none;flex:none;min-height:54px}
+.nav-links a{display:flex;align-items:center;height:100%;padding:0 15px;white-space:nowrap;font-size:.86rem;color:var(--muted);border-bottom:2px solid transparent}
 .nav-links a:hover{color:var(--ink)}
-.nav-links a.active{color:var(--accent)}
+.nav-links a.active{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+main > .lang-toggle{position:absolute;z-index:2;top:calc(var(--nav-h) + 14px);right:max(18px,calc((100% - 1052px) / 2));background:var(--bg)}
 .lang-toggle{
   font-family:var(--mono);font-size:.75rem;
   display:flex;align-items:center;gap:2px;
@@ -94,11 +93,10 @@ section{padding:88px 0;position:relative}
   padding:5px 12px;cursor:pointer;transition:all .2s;
 }
 .lang-toggle button.active{background:var(--accent-soft);color:var(--accent)}
-.nav-burger{display:none;background:none;border:1px solid var(--line-strong);border-radius:8px;color:var(--ink);width:38px;height:36px;cursor:pointer;align-items:center;justify-content:center}
 
 /* ---------- hero ---------- */
 .hero{
-  padding:calc(var(--nav-h) + 48px) 0 48px;
+  padding:calc(var(--nav-h) + 66px) 0 48px;
   min-height:calc(100svh - 84px);display:grid;align-items:center;
   position:relative;overflow:hidden;
 }
@@ -133,7 +131,7 @@ section{padding:88px 0;position:relative}
 .hero-role{font-size:1.02rem;color:var(--muted);max-width:520px;margin-bottom:10px}
 .hero-tagline{font-size:.98rem;color:var(--muted);max-width:540px;margin-bottom:30px}
 main > section[hidden]{display:none}
-main > section:not(.hero){padding-top:calc(var(--nav-h) + 46px);min-height:calc(100svh - 84px)}
+main > section:not(.hero){padding-top:calc(var(--nav-h) + 66px);min-height:calc(100svh - 84px)}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
   font-family:var(--mono);font-size:.85rem;
@@ -248,16 +246,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   .hero-avatar{order:-1}
   .avatar-ring{width:150px;height:150px}
   .int-grid,.proj-grid,.contact-grid{grid-template-columns:1fr}
-  .nav-links{
-    position:fixed;inset:var(--nav-h) 0 auto 0;
-    flex-direction:column;gap:0;align-items:stretch;
-    background:rgba(250,247,240,.97);border-bottom:1px solid var(--line);
-    padding:10px 24px 16px;display:none;max-height:calc(100dvh - var(--nav-h));overflow:auto;
-  }
-  .nav-links.open{display:flex}
-  .nav-links a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
-  .nav-links a:last-child{border-bottom:none}
-  .nav-burger{display:inline-flex}
 }
 @media (max-width:520px){
   section{padding:64px 0}
@@ -276,9 +264,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 
 <!-- ===== nav ===== -->
 <header class="nav">
-  <div class="wrap nav-inner">
-    <a class="nav-brand" href="#about"><span class="dot"></span>Yuechuan<span style="color:var(--faint)">Chen</span></a>
-    <button class="nav-burger" id="navBurger" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+  <nav class="wrap nav-inner" aria-label="Site">
     <ul class="nav-links" id="navLinks">
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#interests" data-i18n="nav.interests">Interests</a></li>
@@ -286,14 +272,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
       <li><a href="#moments" data-i18n="nav.moments">Moments</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-      <li><div class="lang-toggle" role="group" aria-label="Language">
-        <button lang="en" data-lang="en">EN</button><button lang="zh-CN" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button>
-      </div></li>
+
     </ul>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
+  <div class="lang-toggle" role="group" aria-label="Language">
+        <button lang="en" data-lang="en">EN</button><button lang="zh-CN" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button>
+      </div>
 
 <!-- ===== hero ===== -->
 <section class="hero" id="about">
@@ -599,7 +586,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   const englishTitle = document.title
   setupLanguages(lang => {
     document.title = {en:englishTitle,zh:'Yuechuan Chen · 中山大学 · 微电子科学与工程',ja:'Yuechuan Chen · 中山大学 · マイクロエレクトロニクス科学工学'}[lang]
-    document.getElementById('navBurger').setAttribute('aria-label',{en:'Menu',zh:'菜单',ja:'メニュー'}[lang])
     document.querySelectorAll('[data-i18n]').forEach(el => {
       el.innerHTML = I18N[lang][el.dataset.i18n]
     })
@@ -618,18 +604,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("in"); });
   }
 
-  const burger = document.getElementById('navBurger')
   const links = document.getElementById('navLinks')
   const sections = [...document.querySelectorAll('main > section')]
-  function setMenu(open) {
-    links.classList.toggle('open',open)
-    burger.setAttribute('aria-expanded',String(open))
-  }
-  burger.setAttribute('aria-controls',links.id)
-  burger.onclick = () => setMenu(!links.classList.contains('open'))
-  links.addEventListener('click',event => {
-    if (event.target.closest('a')) setMenu(false)
-  })
   function showPage() {
     const hash = location.hash === '#journey' ? '#moments' : location.hash
     const page = sections.find(section => '#' + section.id === hash) || sections[0]
@@ -640,7 +616,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       if (active) link.setAttribute('aria-current','page')
       else link.removeAttribute('aria-current')
     }
-    setMenu(false)
+    const current = links.querySelector('[aria-current="page"]')
+    current?.scrollIntoView({block:'nearest',inline:'nearest'})
     if (location.hash !== '#main') window.scrollTo({top:0,behavior:'instant'})
   }
   window.addEventListener('hashchange',showPage)
