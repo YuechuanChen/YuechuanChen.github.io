@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="Tech Notes · Yuechuan Chen" data-ja="技術ノート · Yuechuan Chen">技术知识库 · 个人档案</title>
+<link rel="stylesheet" href="../palette.css">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../navigation.css">
+<link rel="stylesheet" href="../../tech-library.css?v=3">
+<style>
+body{--nav-h:62px;--ink:var(--paper);--accent-soft:#895f471f;margin:auto;width:min(900px,90%);background:var(--bg);color:var(--paper);font:16px/1.7 'Noto Sans SC',sans-serif}
+a{color:var(--accent)}
+main{padding:calc(var(--nav-h) + 66px) 0 55px;position:relative}
+h1{margin-top:18px;font:900 clamp(2.25rem,6vw,3.5rem)/1.2 'Noto Serif SC',Georgia,serif;margin:18px 0 18px}
+.lang-toggle{position:absolute;right:0;top:calc(var(--nav-h) + 14px);display:flex;overflow:hidden;border:1px solid var(--line);border-radius:30px}
+button{background:transparent;border:0;padding:6px 12px;color:var(--muted);cursor:pointer;font:13px Consolas,monospace}
+button.active{background:#895f471f;color:var(--accent)}
+</style>
+<body data-theme="sand">
+<header class="nav">
+<nav class="nav-inner" aria-label="Site">
+<ul class="nav-links">
+<li><a href="../../#about" data-en="About Me" data-ja="自己紹介">关于我</a></li>
+<li><a href="../" class="active" aria-current="page" data-en="Tech Notes" data-ja="技術ノート">技术笔记</a></li>
+<li><a href="../../#moments" data-en="Moments" data-ja="日々の記録">日常</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<div class="lang-toggle" role="group"><button lang="en" data-lang="en">EN</button><button lang="zh-CN" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button></div>
+<section data-tech-note>
+<a href="../../#tech" data-en="← All notes" data-ja="← ノート一覧">← 返回技术笔记</a>
+<h1>技术笔记</h1>
+<article class="tech-article">
+  <div class="tech-tags"></div>
+  <p class="tech-meta"><time></time> · <span class="tech-source"></span></p>
+  <p class="tech-body"></p>
+  <div class="tech-photos"></div>
+  <figure hidden>
+    <div class="tech-diagram">
+      <span data-en="P region" data-ja="P型領域">P 区</span>
+      <span data-en="Depletion region" data-ja="空乏層">耗尽区</span>
+      <span data-en="N region" data-ja="N型領域">N 区</span>
+    </div>
+    <figcaption data-en="Schematic of a PN junction (not to scale)." data-ja="PN接合の模式図（縮尺なし）。">PN 结结构示意图，比例仅供示意。</figcaption>
+  </figure>
+</article>
+</section>
+</main>
+<script src="../../languages.js"></script>
+<script src="../../tech-library.js?v=3"></script>
+<script>
+const translated = document.querySelectorAll('[data-en]')
+for (const el of translated) el.dataset.zh = el.textContent
+setupLanguages(lang => {
+  renderTechNote(lang)
+  for (const el of translated) el.textContent = el.dataset[lang]
+  document.querySelector('[aria-current="page"]').scrollIntoView({block:'nearest',inline:'nearest'})
+})
+</script>
+</body>
+</html>

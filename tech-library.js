@@ -1,3 +1,4 @@
+const techDetailURL = new URL('tech/note/index.html',document.currentScript.src)
 const techLabels = {
   field:['领域','Field','分野'], topic:['专题','Topic','テーマ'], type:['类型','Type','種類'],
   search:['搜索标题、正文或来源','Search titles, notes or sources','タイトル・本文・出典を検索'],
@@ -19,22 +20,22 @@ const techLabels = {
 }
 
 const techNotes = [
-  {field:'micro',topic:'semiconductor',type:'course',date:'2026-12-14',source:['课程整理示例','Course example','講義の例'],
+  {slug:'pn-junction',field:'micro',topic:'semiconductor',type:'course',date:'2026-12-14',source:['课程整理示例','Course example','講義の例'],
    title:['PN 结的耗尽区宽度','Depletion width of a PN junction','PN接合の空乏層幅'],
    body:['先画空间电荷分布，再用泊松方程得到电场和电势。反向电压增大时，耗尽区变宽。','Sketch the space-charge distribution, then use Poisson’s equation to obtain the electric field and potential. Increasing the reverse bias widens the depletion region.','空間電荷分布を描き、ポアソン方程式から電界と電位を求める。逆バイアスを大きくすると空乏層が広がる。']},
-  {field:'ai',topic:'llm',type:'paper',date:'2026-12-13',source:['arXiv 论文条目示例','Example arXiv entry','arXiv論文の例'],
+  {slug:'kv-cache',field:'ai',topic:'llm',type:'paper',date:'2026-12-13',source:['arXiv 论文条目示例','Example arXiv entry','arXiv論文の例'],
    title:['KV Cache 阅读提纲','Reading outline for KV Cache','KVキャッシュの読書メモ'],
    body:['阅读时分别记录缓存占用、首 token 延迟和逐 token 延迟。比较结果之前，先确认模型、序列长度和批大小。','Track cache memory, time to first token and time per output token separately. Check the model, sequence length and batch size before comparing results.','キャッシュ容量、初回トークンまでの時間、出力トークンごとの時間を分けて記録する。比較前にモデル、系列長、バッチサイズを確認する。']},
-  {field:'ai',topic:'agent',type:'clipping',date:'2026-12-12',source:['X 经验帖条目示例','Example X post entry','X投稿の例'],
+  {slug:'agent-tool-logs',field:'ai',topic:'agent',type:'clipping',date:'2026-12-12',source:['X 经验帖条目示例','Example X post entry','X投稿の例'],
    title:['记录智能体工具调用的三个字段','Three fields for logging agent tool calls','ツール呼び出しで記録する三項目'],
    body:['保存工具名、输入参数和返回结果。点评可以单独写自己会如何复现，之后再关联实践记录。','Save the tool name, input arguments and result. Use the commentary to describe how you would reproduce the finding, then link a practice log.','ツール名、引数、戻り値を保存する。コメントには再現方法を記し、後から実践記録を関連付ける。']},
-  {field:'micro',topic:'digital',type:'course',date:'2026-12-11',source:['课程整理示例','Course example','講義の例'],
+  {slug:'setup-hold',field:'micro',topic:'digital',type:'course',date:'2026-12-11',source:['课程整理示例','Course example','講義の例'],
    title:['用时序图理解建立时间和保持时间','Setup and hold time on a timing diagram','タイミング図で理解するセットアップ時間とホールド時間'],
    body:['以采样边沿为中心，标出数据必须保持稳定的前后两个区间。','Mark the intervals before and after the sampling edge during which data must remain stable.','サンプリングエッジの前後に、データが安定しているべき区間を示す。']},
-  {field:'micro',topic:'analog',type:'course',date:'2026-12-10',source:['课程整理示例','Course example','講義の例'],
+  {slug:'common-source',field:'micro',topic:'analog',type:'course',date:'2026-12-10',source:['课程整理示例','Course example','講義の例'],
    title:['共源放大器的小信号增益','Small-signal gain of a common-source amplifier','ソース接地増幅器の小信号利得'],
    body:['画出小信号等效电路，再区分跨导和输出电阻对电压增益的影响。','Draw the small-signal equivalent circuit and separate the effects of transconductance and output resistance on gain.','小信号等価回路を描き、相互コンダクタンスと出力抵抗が電圧利得に与える影響を分けて考える。']},
-  {field:'engineering',topic:'embedded',type:'practice',date:'2026-12-09',source:['实验记录示例','Lab example','実験の例'],
+  {slug:'serial-packet-loss',field:'engineering',topic:'embedded',type:'practice',date:'2026-12-09',source:['实验记录示例','Lab example','実験の例'],
    title:['用帧序号定位串口丢包','Tracing serial packet loss with sequence numbers','連番でシリアル通信の欠落を調べる'],
    body:['给每帧加序号，同时在收发两端记录。通过连续缺号和时间戳缩小排查范围。','Number every frame and log it at both ends. Use gaps and timestamps to narrow down where packets were lost.','フレームに連番を付け、送受信側で記録する。欠番とタイムスタンプで調査範囲を絞る。']}
 ]
@@ -86,7 +87,6 @@ function updateTechLibrary(lang) {
   const status = make('span')
   status.setAttribute('aria-live','polite')
   const results = make('div')
-  const expanded = new Set()
   const ordered = [...techNotes].sort((a,b) => b.date.localeCompare(a.date))
   const dateFormat = new Intl.DateTimeFormat({zh:'zh-CN',en:'en',ja:'ja'}[lang], {
     dateStyle:'long',
@@ -113,16 +113,16 @@ function updateTechLibrary(lang) {
         dayGroup.append(heading)
         results.append(dayGroup)
       }
-      const card = make('details')
+      const card = make('a')
       card.className = 'tech-note'
-      card.open = expanded.has(note)
-      card.addEventListener('toggle',() => {
-        if (card.open) expanded.add(note)
-        else expanded.delete(note)
-      })
-      const summary = make('summary')
-      summary.append(make('span',note.title[index]),make('small',meta.slice(0,3).join(' · ')))
-      card.append(summary,make('p',note.body[index]),make('small',note.source[index]+' · '+note.date))
+      const detail = new URL(techDetailURL)
+      if (detail.protocol !== 'file:') detail.pathname = detail.pathname.replace(/index\.html$/,'')
+      detail.searchParams.set('id',note.slug)
+      card.href = detail.href
+      const tags = make('div')
+      tags.className = 'tech-tags'
+      for (const item of meta.slice(0,3)) tags.append(make('span',item))
+      card.append(make('h5',note.title[index]),tags)
       dayGroup.append(card)
     }
     status.textContent = String(count)
@@ -135,4 +135,46 @@ function updateTechLibrary(lang) {
   heading.append(status)
   root.replaceChildren(make('p',label('demo')),form,heading,results)
   render()
+}
+
+function renderTechNote(lang) {
+  const root = document.querySelector('[data-tech-note]')
+  const id = new URLSearchParams(location.search).get('id')
+  const note = techNotes.find(item => item.slug === id)
+  const index = {zh:0,en:1,ja:2}[lang]
+  const title = root.querySelector('h1')
+  const article = root.querySelector('.tech-article')
+  title.textContent = note?.title[index] || ['找不到笔记','Note not found','ノートが見つかりません'][index]
+  document.title = title.textContent + ' · Tech Notes'
+  article.hidden = !note
+  if (!note) return
+
+  const tags = article.querySelector('.tech-tags')
+  tags.replaceChildren()
+  for (const key of [note.field,note.topic,note.type]) {
+    const tag = document.createElement('span')
+    tag.textContent = techLabels[key][index]
+    tags.append(tag)
+  }
+  const date = article.querySelector('time')
+  date.dateTime = note.date
+  date.textContent = note.date
+  article.querySelector('.tech-source').textContent = note.source[index]
+  article.querySelector('.tech-body').textContent = note.body[index]
+  const photos = article.querySelector('.tech-photos')
+  photos.replaceChildren()
+  for (const image of note.images || []) {
+    const figure = document.createElement('figure')
+    const photo = document.createElement('img')
+    photo.src = new URL(image.src,techDetailURL)
+    photo.alt = image.alt[index]
+    figure.append(photo)
+    if (image.caption) {
+      const caption = document.createElement('figcaption')
+      caption.textContent = image.caption[index]
+      figure.append(caption)
+    }
+    photos.append(figure)
+  }
+  article.querySelector('figure').hidden = note.slug !== 'pn-junction'
 }
