@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Welcome to my personal website</title>
+  <link rel="stylesheet" href="../../tech/palette.css">
+  <style>
+    body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.6 Georgia,serif}
+    main{width:min(680px,90%);margin:clamp(36px,10vw,92px) auto}
+    a{color:var(--accent)}
+    h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.2}
+  </style>
+</head>
+<body data-theme="sand">
+  <main>
+    <a href="../../#moments" data-zh="← 返回日常" data-ja="← 日々の記録へ">← Moments</a>
+    <article>
+      <h1>Welcome to my personal website</h1>
+    </article>
+  </main>
+  <script src="../../languages.js"></script>
+  <script>
+    const back = document.querySelector('main > a')
+    back.dataset.en = back.textContent
+    setupLanguages(lang => { back.textContent = back.dataset[lang] })
+  </script>
+</body>
+</html>
