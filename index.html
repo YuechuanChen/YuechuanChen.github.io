@@ -201,7 +201,16 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 .moment-card h3{padding:14px 20px 0;font-family:var(--serif)}
 .moment-card time{display:block;padding:4px 20px 14px;font-size:.8rem;color:var(--muted)}
 .moments-dates{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:24px}
-.moments-dates label{display:grid;gap:4px;font-size:.85rem}
+.moment-date{position:relative;display:grid;gap:4px;font-size:.85rem}
+.moment-date > button{min-width:124px}
+.date-popup{position:absolute;top:100%;left:0;width:min(270px,85vw);max-width:calc(100vw - 50px);z-index:4;padding:10px;background:#fffdf9;border:1px solid var(--line-strong);border-radius:8px;box-shadow:0 8px 22px #40372e22}
+.moment-date:nth-child(2) .date-popup{left:auto;right:0}
+@media(max-width:450px){.moment-date:nth-child(2) .date-popup{right:auto;left:-110px}}
+.date-month,.date-actions{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.date-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:2px;margin:8px 0}
+.date-grid span{font-size:.72rem}
+.moments-dates .date-grid button{padding:5px 0;border-color:transparent}
+.moments-dates .date-grid button:hover,.moments-dates .date-grid button[aria-pressed="true"]{background:var(--accent-soft)}
 .moments-dates input,.moments-dates button{font:inherit;color:inherit;background:#fffdf9;border:1px solid var(--line);border-radius:8px;padding:8px}
 .moments-dates button{cursor:pointer}
 .moments-day > h3{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted);margin:22px 0 12px}
@@ -296,8 +305,18 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
         <h2 class="section-title" data-i18n="nav.moments">Moments</h2>
       </div>
       <form class="moments-dates">
-        <label><span data-i18n="moments.from">From</span><input type="date" name="from"></label>
-        <label><span data-i18n="moments.to">To</span><input type="date" name="to"></label>
+        <div class="moment-date">
+          <span id="date-from-label" data-i18n="moments.from">From</span>
+          <input type="hidden" name="from">
+          <button type="button" id="date-from-button" aria-labelledby="date-from-label date-from-button" aria-expanded="false" aria-controls="date-from-popup">YYYY-MM-DD</button>
+          <div class="date-popup" id="date-from-popup" hidden></div>
+        </div>
+        <div class="moment-date">
+          <span id="date-to-label" data-i18n="moments.to">To</span>
+          <input type="hidden" name="to">
+          <button type="button" id="date-to-button" aria-labelledby="date-to-label date-to-button" aria-expanded="false" aria-controls="date-to-popup">YYYY-MM-DD</button>
+          <div class="date-popup" id="date-to-popup" hidden></div>
+        </div>
         <button type="submit" data-i18n="moments.search">Search dates</button>
         <button type="reset" data-i18n="moments.reset">Clear</button>
       </form>
@@ -332,6 +351,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 </footer>
 
 <script src="./languages.js"></script>
+<script src="./moments-calendar.js?v=1"></script>
 <script src="./tech-library.js?v=3"></script>
 <script>
 (function(){
@@ -449,6 +469,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     const parts = Object.fromEntries(dayFormat.formatToParts(date).map(part => [part.type,part.value]))
     return {article, date, day:parts.year+'-'+parts.month+'-'+parts.day}
   }).sort((a,b) => b.date-a.date)
+  const calendars = [...dateForm.querySelectorAll('.moment-date')].map(createMomentCalendar)
   let momentLang = 'en'
   let dateRange = {from:'',to:''}
 
@@ -491,11 +512,13 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   })
   dateForm.addEventListener('reset',() => {
     dateRange = {from:'',to:''}
+    calendars.forEach(calendar => calendar.reset())
     renderMoments()
   })
 
   setupLanguages(lang => {
     momentLang = lang
+    calendars.forEach(calendar => calendar.setLanguage(lang))
     renderMoments()
   updateTechLibrary(lang)
     document.title = {en:englishTitle,zh:'Yuechuan Chen · 中山大学 · 微电子科学与工程',ja:'Yuechuan Chen · 中山大学 · マイクロエレクトロニクス科学工学'}[lang]
