@@ -206,25 +206,16 @@ main > section:not(.hero){padding-top:calc(var(--nav-h) + 46px);min-height:calc(
 .fork-chip:hover{color:var(--accent-ink);border-color:var(--accent)}
 .fork-chip .tag{color:var(--faint);font-size:.68rem}
 
-/* ---------- journey ---------- */
-.timeline{position:relative;padding-left:34px;max-width:760px}
-.timeline::before{
-  content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;
-  background:linear-gradient(180deg,var(--accent),var(--line) 30%,var(--line) 70%,transparent);
-}
-.tl-item{position:relative;padding-bottom:34px}
-.tl-item:last-child{padding-bottom:0}
-.tl-item::before{
-  content:"";position:absolute;left:-34px;top:7px;
-  width:15px;height:15px;border-radius:50%;
-  background:var(--bg);border:2px solid var(--accent);
-  box-shadow:0 0 0 4px var(--accent-soft);
-}
-.tl-item.done::before{background:var(--accent)}
-.tl-time{font-family:var(--mono);font-size:.76rem;color:var(--accent);letter-spacing:.06em;display:block;margin-bottom:4px}
-.tl-item h3{font-family:var(--serif);font-size:1.05rem;font-weight:700;margin-bottom:4px}
-.tl-item p{font-size:.9rem;color:var(--muted);max-width:560px}
-
+.moments-feed{max-width:640px;margin:0 auto}
+.moments-feed .section-head{text-align:left;margin-bottom:24px}
+.moment{border:1px solid var(--line);border-radius:20px;padding:24px;background:#fffdf9}
+.moment + .moment{margin-top:18px}
+.moment-author{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.moment-author img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.moment-author strong{font-family:var(--serif)}
+.moment p{color:var(--muted)}
+.moment > img{display:block;width:100%;border-radius:12px;margin-top:14px}
+.moment time{font-size:.8rem;color:var(--muted)}
 /* ---------- contact ---------- */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .contact-card{
@@ -293,7 +284,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       <li><a href="#interests" data-i18n="nav.interests">Interests</a></li>
       <li><a href="./tech-preview/" data-i18n="tech">Tech</a></li>
       <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-      <li><a href="#journey" data-i18n="nav.journey">Journey</a></li>
+      <li><a href="#moments" data-i18n="nav.moments">Moments</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       <li><div class="lang-toggle" role="group" aria-label="Language">
         <button lang="en" data-lang="en">EN</button><button lang="zh-CN" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button>
@@ -431,44 +422,18 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   </div>
 </section>
 
-<!-- ===== journey ===== -->
-<section hidden id="journey">
+<section hidden id="moments">
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <div class="section-eyebrow" data-i18n="tag.journey">journey</div>
-      <h2 class="section-title" data-i18n="jr.title">Timeline</h2>
-      <p class="section-sub" data-i18n="jr.sub">A short history of building, learning and exploring.</p>
-    </div>
-    <div class="timeline" data-reveal>
-      <div class="tl-item done">
-        <span class="tl-time">2024.01</span>
-        <h3 data-i18n="jr.1t">Joined GitHub</h3>
-        <p data-i18n="jr.1d">Started the open-source and research journey.</p>
+    <div class="moments-feed">
+      <div class="section-head">
+        <h2 class="section-title" data-i18n="nav.moments">Moments</h2>
       </div>
-      <div class="tl-item done">
-        <span class="tl-time">2024.03</span>
-        <h3 data-i18n="jr.2t">SuperPoint</h3>
-        <p data-i18n="jr.2d">Explored neural feature detection by studying the SuperPoint architecture.</p>
-      </div>
-      <div class="tl-item done">
-        <span class="tl-time">2026.03</span>
-        <h3 data-i18n="jr.3t">Notes</h3>
-        <p data-i18n="jr.3d">Began structured learning notes for ML/DL and LLM.</p>
-      </div>
-      <div class="tl-item done">
-        <span class="tl-time">2026.05</span>
-        <h3 data-i18n="jr.4t">Two assistant tools</h3>
-        <p data-i18n="jr.4d">Shipped MCU_designer and International_Admission_Advisor — practical developer &amp; admission helpers.</p>
-      </div>
-      <div class="tl-item done">
-        <span class="tl-time">2026.06</span>
-        <h3 data-i18n="jr.5t">Embedded builds</h3>
-        <p data-i18n="jr.5d">Hands-on hardware: ESP32 temperature recorder and ATmega16 development assistant.</p>
-      </div>
-      <div class="tl-item">
-        <span class="tl-time">2026.09</span>
-        <h3 data-i18n="jr.6t">Now</h3>
-        <p data-i18n="jr.6d">Deepening LLM &amp; Agent research and preparing for graduate study.</p>
+      <div class="moment">
+        <div class="moment-author">
+          <img src="assets/avatar.jpg" alt="" width="42" height="42">
+          <strong>Yuechuan Chen</strong>
+        </div>
+        <p data-i18n="moments.empty">No posts yet.</p>
       </div>
     </div>
   </div>
@@ -524,8 +489,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   var I18N = {
     en: {
       "tech":"Tech","profile":"GitHub Profile","skip":"Skip to content","agents":"Agents","inference":"Inference Optimization",
-      "tag.about":"about","tag.interests":"research interests","tag.projects":"projects","tag.journey":"journey","tag.contact":"contact",
-      "nav.about":"About","nav.interests":"Interests","nav.projects":"Projects","nav.journey":"Journey","nav.contact":"Contact",
+      "tag.about":"about","tag.interests":"research interests","tag.projects":"projects","tag.contact":"contact",
+      "nav.about":"About","nav.interests":"Interests","nav.projects":"Projects","nav.moments":"Moments","moments.empty":"No posts yet.","nav.contact":"Contact",
       "hero.role":"Undergraduate · Microelectronic Engineering @ Sun Yat-sen University",
       "hero.tagline":"Researching LLM, Agents and inference optimization — while building hands-on with MCUs and automation tooling.",
       "hero.cta1":"View Projects",
@@ -554,14 +519,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "proj.atmega":"An assistant project for the ATmega16 MCU development workflow.",
       "proj.superpoint":"Efficient neural feature detection and description — studied and explored in depth.",
       "proj.forks":"More references & forks",
-      "jr.title":"Timeline",
-      "jr.sub":"A short history of building, learning and exploring.",
-      "jr.1t":"Joined GitHub","jr.1d":"Started the open-source and research journey.",
-      "jr.2t":"SuperPoint","jr.2d":"Explored neural feature detection by studying the SuperPoint architecture.",
-      "jr.3t":"Notes","jr.3d":"Began structured learning notes for ML/DL and LLM.",
-      "jr.4t":"Two assistant tools","jr.4d":"Shipped MCU_designer and International_Admission_Advisor — practical developer & admission helpers.",
-      "jr.5t":"Embedded builds","jr.5d":"Hands-on hardware: ESP32 temperature recorder and ATmega16 development assistant.",
-      "jr.6t":"Now","jr.6d":"Deepening LLM & Agent research and preparing for graduate study.",
       "ct.title":"Get in Touch",
       "ct.sub":"Research collaborations, questions or just saying hi — always welcome.",
       "ct.email":"Email","ct.github":"GitHub","ct.loc":"Location","ct.locv":"Guangzhou, China",
@@ -571,8 +528,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     },
     ja: {
       "tech":"技術ノート","profile":"GitHub プロフィール","skip":"本文へ","agents":"エージェント","inference":"推論の最適化",
-      "tag.about":"プロフィール","tag.interests":"研究分野","tag.projects":"制作実績","tag.journey":"年表","tag.contact":"お問い合わせ",
-      "nav.about":"自己紹介","nav.interests":"研究テーマ","nav.projects":"プロジェクト","nav.journey":"歩み","nav.contact":"連絡先",
+      "tag.about":"プロフィール","tag.interests":"研究分野","tag.projects":"制作実績","tag.contact":"お問い合わせ",
+      "nav.about":"自己紹介","nav.interests":"研究テーマ","nav.projects":"プロジェクト","nav.moments":"日々の記録","moments.empty":"まだ投稿はありません。","nav.contact":"連絡先",
       "hero.role":"中山大学 マイクロエレクトロニクス科学工学専攻 · 学部生",
       "hero.tagline":"LLM、AIエージェント、推論の最適化を研究しながら、マイコンや自動化ツールを使った開発にも取り組んでいます。",
       "hero.cta1":"プロジェクトを見る",
@@ -594,21 +551,14 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "proj.advisor":"海外大学への出願をサポートするCodex / Claude Code向けスキル。",
       "proj.esp32":"ESP32とTMP102センサーを使った温度ロガー。","proj.atmega":"ATmega16向けの開発作業を支援するツール。",
       "proj.superpoint":"ニューラルネットワークによる効率的な特徴点検出と特徴記述の研究。","proj.forks":"参考資料とフォーク",
-      "jr.title":"これまでの歩み","jr.sub":"学習と研究、ものづくりの記録です。",
-      "jr.1t":"GitHubに登録","jr.1d":"オープンソースと研究の世界に足を踏み入れました。",
-      "jr.2t":"SuperPoint","jr.2d":"SuperPointの構造を調べ、ニューラルネットワークによる特徴点検出を学びました。",
-      "jr.3t":"Notes","jr.3d":"機械学習、深層学習、LLMの学習ノートを体系的に整理し始めました。",
-      "jr.4t":"二つの支援ツール","jr.4d":"開発と留学出願を支援するMCU_designerとInternational_Admission_Advisorを公開しました。",
-      "jr.5t":"組み込み開発","jr.5d":"ESP32温度ロガーとATmega16開発支援ツールを制作しました。",
-      "jr.6t":"現在","jr.6d":"LLMとエージェントの研究を深めながら、大学院への出願を準備しています。",
       "ct.title":"連絡先","ct.sub":"共同研究のご相談やご質問など、お気軽にご連絡ください。",
       "ct.email":"メール","ct.github":"GitHub","ct.loc":"所在地","ct.locv":"中国・広州","ct.status":"近況","ct.statusv":"研究に参加する機会を探しています",
       "ct.cta":"メールを送る","ft.built":"HTML、CSS、JavaScriptで制作","ft.top":"ページ上部へ"
     },
     zh: {
       "tech":"技术库","profile":"GitHub 主页","skip":"跳到正文","agents":"智能体","inference":"推理优化",
-      "tag.about":"个人简介","tag.interests":"研究领域","tag.projects":"项目精选","tag.journey":"时间线","tag.contact":"联系方式",
-      "nav.about":"关于","nav.interests":"研究方向","nav.projects":"项目","nav.journey":"历程","nav.contact":"联系",
+      "tag.about":"个人简介","tag.interests":"研究领域","tag.projects":"项目精选","tag.contact":"联系方式",
+      "nav.about":"关于","nav.interests":"研究方向","nav.projects":"项目","nav.moments":"日常","moments.empty":"还没有发布动态。","nav.contact":"联系",
       "hero.role":"本科生 · 微电子科学与工程 @ 中山大学",
       "hero.tagline":"研究 LLM、Agent 与推理优化——同时用 MCU 和自动化工具动手实践。",
       "hero.cta1":"查看项目",
@@ -637,14 +587,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "proj.atmega":"面向 ATmega16 单片机开发流程的辅助项目。",
       "proj.superpoint":"高效神经特征检测与描述——深入研究与探索。",
       "proj.forks":"更多参考与 fork",
-      "jr.title":"成长历程",
-      "jr.sub":"一段关于构建、学习与探索的简短历史。",
-      "jr.1t":"加入 GitHub","jr.1d":"开启开源与科研探索之旅。",
-      "jr.2t":"SuperPoint","jr.2d":"通过研究 SuperPoint 架构探索神经特征检测。",
-      "jr.3t":"Notes","jr.3d":"开始系统整理 ML/DL 与 LLM 学习笔记。",
-      "jr.4t":"两个辅助工具","jr.4d":"发布 MCU_designer 与 International_Admission_Advisor——实用的开发与申请助手。",
-      "jr.5t":"嵌入式实践","jr.5d":"动手硬件：ESP32 温度记录器与 ATmega16 开发助手。",
-      "jr.6t":"现在","jr.6d":"深化 LLM 与 Agent 研究，并准备研究生申请。",
       "ct.title":"联系我",
       "ct.sub":"研究合作、问题交流或打个招呼——都欢迎。",
       "ct.email":"邮箱","ct.github":"GitHub","ct.loc":"所在地","ct.locv":"中国 · 广州",
@@ -689,7 +631,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     if (event.target.closest('a')) setMenu(false)
   })
   function showPage() {
-    const page = sections.find(section => '#' + section.id === location.hash) || sections[0]
+    const hash = location.hash === '#journey' ? '#moments' : location.hash
+    const page = sections.find(section => '#' + section.id === hash) || sections[0]
     sections.forEach(section => { section.hidden = section !== page })
     for (const link of links.querySelectorAll('a')) {
       const active = link.hash === '#' + page.id
