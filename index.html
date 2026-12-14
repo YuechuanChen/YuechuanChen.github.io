@@ -98,7 +98,8 @@ section{padding:88px 0;position:relative}
 
 /* ---------- hero ---------- */
 .hero{
-  padding:calc(var(--nav-h) + 72px) 0 72px;
+  padding:calc(var(--nav-h) + 48px) 0 48px;
+  min-height:calc(100svh - 84px);display:grid;align-items:center;
   position:relative;overflow:hidden;
 }
 .hero::before{
@@ -116,7 +117,7 @@ section{padding:88px 0;position:relative}
   background:radial-gradient(circle,rgba(137,95,71,.10),transparent 65%);
   pointer-events:none;
 }
-.hero-inner{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center}
+.hero-inner{width:100%;position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center}
 .hero-eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .hero-eyebrow .caret{color:var(--accent)}
 .hero h1{
@@ -131,7 +132,8 @@ section{padding:88px 0;position:relative}
 .hero-sub{font-family:var(--mono);font-size:.9rem;color:var(--accent-ink);margin-bottom:18px}
 .hero-role{font-size:1.02rem;color:var(--muted);max-width:520px;margin-bottom:10px}
 .hero-tagline{font-size:.98rem;color:var(--muted);max-width:540px;margin-bottom:30px}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+main > section[hidden]{display:none}
+main > section:not(.hero){padding-top:calc(var(--nav-h) + 46px);min-height:calc(100svh - 84px)}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
   font-family:var(--mono);font-size:.85rem;
@@ -141,14 +143,6 @@ section{padding:88px 0;position:relative}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:#FFFFFF;font-weight:600}
 .btn-primary:hover{background:var(--accent-ink);box-shadow:0 6px 24px rgba(137,95,71,.28)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
-.hero-stats{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
-  border:1px solid var(--line);border-radius:14px;padding:22px 10px;
-  background:rgba(255,253,249,.55);
-}
-.stat{text-align:center}
-.stat b{font-family:var(--mono);font-size:1.55rem;font-weight:600;color:var(--accent-ink);display:block;line-height:1.2}
-.stat span{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
 .hero-avatar{position:relative;justify-self:center}
 .avatar-ring{
   width:200px;height:200px;border-radius:24px;overflow:hidden;
@@ -169,32 +163,8 @@ section{padding:88px 0;position:relative}
 }
 
 /* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
 .about-text p{color:var(--muted);margin-bottom:16px;font-size:.97rem}
 .about-text p b{color:var(--ink);font-weight:500}
-.chip-row{display:flex;flex-wrap:wrap;gap:10px}
-.chip{
-  font-family:var(--mono);font-size:.76rem;color:var(--muted);
-  border:1px solid var(--line);border-radius:999px;padding:6px 14px;
-  background:rgba(255,253,249,.45);transition:all .2s;
-}
-.chip:hover{color:var(--accent-ink);border-color:var(--accent)}
-.about-card{
-  border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;
-  background:rgba(255,253,249,.55);
-}
-.about-card h3{font-family:var(--serif);font-size:1.02rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.about-card h3::before{content:"";width:20px;height:1px;background:var(--accent)}
-.about-card ul{list-style:none}
-.about-card li{
-  display:flex;gap:12px;align-items:baseline;
-  padding:9px 0;border-bottom:1px dashed var(--line);
-  font-size:.9rem;color:var(--muted);
-}
-.about-card li:last-child{border-bottom:none}
-.about-card li .t{color:var(--ink);font-weight:500;white-space:nowrap}
-.about-card li .d{color:var(--muted)}
-
 /* ---------- interests ---------- */
 .int-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .int-card{
@@ -286,22 +256,20 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   .hero-inner{grid-template-columns:1fr;gap:44px}
   .hero-avatar{order:-1}
   .avatar-ring{width:150px;height:150px}
-  .about-grid{grid-template-columns:1fr;gap:32px}
   .int-grid,.proj-grid,.contact-grid{grid-template-columns:1fr}
   .nav-links{
     position:fixed;inset:var(--nav-h) 0 auto 0;
     flex-direction:column;gap:0;align-items:stretch;
     background:rgba(250,247,240,.97);border-bottom:1px solid var(--line);
-    padding:10px 24px 16px;display:none;
+    padding:10px 24px 16px;display:none;max-height:calc(100dvh - var(--nav-h));overflow:auto;
   }
   .nav-links.open{display:flex}
-  .nav-links a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .nav-links a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-size:.95rem}
   .nav-links a:last-child{border-bottom:none}
   .nav-burger{display:inline-flex}
 }
 @media (max-width:520px){
   section{padding:64px 0}
-  .hero-stats{grid-template-columns:repeat(2,1fr);gap:18px 8px}
   .wrap{padding:0 18px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -318,7 +286,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <!-- ===== nav ===== -->
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="nav-brand" href="#top"><span class="dot"></span>Yuechuan<span style="color:var(--faint)">Chen</span></a>
+    <a class="nav-brand" href="#about"><span class="dot"></span>Yuechuan<span style="color:var(--faint)">Chen</span></a>
     <button class="nav-burger" id="navBurger" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#about" data-i18n="nav.about">About</a></li>
@@ -337,23 +305,16 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <main id="main">
 
 <!-- ===== hero ===== -->
-<section class="hero" id="top">
+<section class="hero" id="about">
   <div class="wrap hero-inner">
     <div>
-      <div class="hero-eyebrow" data-reveal style="--i:0"><span class="caret">~/</span>yuechuan-chen<span class="caret" style="margin-left:2px">_</span></div>
+      <div class="hero-eyebrow" data-reveal data-i18n="about.title">About Me</div>
       <h1 data-reveal style="--i:1">Yuechuan Chen<span class="accent-dot">.</span></h1>
       <div class="hero-sub" data-reveal style="--i:2">// Constantin · guangzhou, cn</div>
-      <p class="hero-role" data-reveal style="--i:3" data-i18n="hero.role">Undergraduate · Microelectronic Engineering @ Sun Yat-sen University</p>
-      <p class="hero-tagline" data-reveal style="--i:4" data-i18n="hero.tagline">Researching LLM, Agents and inference optimization — while building hands-on with MCUs and automation tooling.</p>
-      <div class="hero-cta" data-reveal style="--i:5">
-        <a class="btn btn-primary" href="#projects" data-i18n="hero.cta1">View Projects</a>
-        <a class="btn btn-ghost" href="https://github.com/YuechuanChen" target="_blank" rel="noopener" data-i18n="profile">GitHub Profile</a>
-      </div>
-      <div class="hero-stats" data-reveal style="--i:6">
-        <div class="stat"><b data-stat="repos">8</b><span data-i18n="stat.repos">Public repos</span></div>
-        <div class="stat"><b data-stat="own">5</b><span data-i18n="stat.own">Original projects</span></div>
-        <div class="stat"><b data-stat="langs">4</b><span data-i18n="stat.langs">Languages</span></div>
-        <div class="stat"><b>2024</b><span data-i18n="stat.since">On GitHub since</span></div>
+      <div class="about-text" data-reveal>
+        <p data-i18n="about.p1">I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM &amp; Agent research to MCU-level engineering.</p>
+        <p data-i18n="about.p2">I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.</p>
+        <p data-i18n="about.p3">I'm actively looking for research opportunities in machine learning, and always open to collaboration.</p>
       </div>
     </div>
     <div class="hero-avatar" data-reveal style="--i:2">
@@ -363,37 +324,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   </div>
 </section>
 
-<!-- ===== about ===== -->
-<section id="about">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <div class="section-eyebrow" data-i18n="tag.about">about</div>
-      <h2 class="section-title" data-i18n="about.title">About Me</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text" data-reveal>
-        <p data-i18n="about.p1">I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM &amp; Agent research to MCU-level engineering.</p>
-        <p data-i18n="about.p2">I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.</p>
-        <p data-i18n="about.p3">I'm actively looking for research opportunities in machine learning, and always open to collaboration.</p>
-        <div class="chip-row" style="margin-top:20px">
-          <span class="chip">LLM</span><span class="chip" data-i18n="agents">Agents</span><span class="chip" data-i18n="inference">Inference Optimization</span><span class="chip">PyTorch</span><span class="chip">MCU / ESP32</span>
-        </div>
-      </div>
-      <aside class="about-card" data-reveal>
-        <h3 data-i18n="about.facts">Fast Facts</h3>
-        <ul>
-          <li><span class="t" data-i18n="about.f1k">Degree</span><span class="d" data-i18n="about.f1v">B.Eng. Microelectronic Engineering</span></li>
-          <li><span class="t" data-i18n="about.f2k">University</span><span class="d" data-i18n="about.f2v">Sun Yat-sen University</span></li>
-          <li><span class="t" data-i18n="about.f3k">Focus</span><span class="d" data-i18n="about.f3v">LLM · Agents · Inference Optimization</span></li>
-          <li><span class="t" data-i18n="about.f4k">Location</span><span class="d" data-i18n="about.f4v">Guangzhou, China</span></li>
-        </ul>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<!-- ===== interests ===== -->
-<section id="interests">
+<section hidden id="interests">
   <div class="wrap">
     <div class="section-head" data-reveal>
       <div class="section-eyebrow" data-i18n="tag.interests">research interests</div>
@@ -426,7 +357,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 </section>
 
 <!-- ===== projects ===== -->
-<section id="projects">
+<section hidden id="projects">
   <div class="wrap">
     <div class="section-head" data-reveal>
       <div class="section-eyebrow" data-i18n="tag.projects">projects</div>
@@ -501,7 +432,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 </section>
 
 <!-- ===== journey ===== -->
-<section id="journey">
+<section hidden id="journey">
   <div class="wrap">
     <div class="section-head" data-reveal>
       <div class="section-eyebrow" data-i18n="tag.journey">journey</div>
@@ -544,7 +475,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 </section>
 
 <!-- ===== contact ===== -->
-<section id="contact">
+<section hidden id="contact">
   <div class="wrap">
     <div class="section-head" data-reveal>
       <div class="section-eyebrow" data-i18n="tag.contact">contact</div>
@@ -580,7 +511,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <footer>
   <div class="wrap footer-inner">
     <p>© <span id="year">2026</span> Yuechuan Chen · <span data-i18n="ft.built">Built with plain HTML, CSS &amp; JavaScript</span></p>
-    <a class="footer-top" href="#top" data-i18n="ft.top">Back to top ↑</a>
+    <a class="footer-top" href="https://github.com/YuechuanChen" data-i18n="profile">GitHub Profile</a>
   </div>
 </footer>
 
@@ -733,26 +664,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
   })
 
 
-  /* ===== live GitHub stats ===== */
-  var fallback = { repos: "8", own: "5", langs: "4" };
-  function setStat(key, val){ var el = document.querySelector('[data-stat="'+key+'"]'); if (el) el.textContent = val; }
-  if (window.fetch) {
-    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var t = ctrl ? setTimeout(function(){ ctrl.abort(); }, 5000) : null;
-    fetch("https://api.github.com/users/YuechuanChen/repos?per_page=100", ctrl ? { signal: ctrl.signal } : {})
-      .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
-      .then(function(repos){
-        var own = repos.filter(function(r){ return !r.fork; });
-        var langs = {};
-        own.forEach(function(r){ if (r.language) langs[r.language] = true; });
-        setStat("repos", String(repos.length));
-        setStat("own", String(own.length));
-        setStat("langs", String(Object.keys(langs).length));
-      })
-      .catch(function(){ setStat("repos", fallback.repos); setStat("own", fallback.own); setStat("langs", fallback.langs); })
-      .finally(function(){ if (t) clearTimeout(t); });
-  }
-
   /* ===== reveal on scroll ===== */
   var reduceMotion = false;
   try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
@@ -765,24 +676,32 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
     document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("in"); });
   }
 
-  /* ===== nav: burger + scrollspy ===== */
-  var burger = document.getElementById("navBurger");
-  var links = document.getElementById("navLinks");
-  burger.addEventListener("click", function(){ links.classList.toggle("open"); });
-  links.addEventListener("click", function(e){ if (e.target.tagName === "A") links.classList.remove("open"); });
-
-  var sections = ["about","interests","projects","journey","contact"].map(function(id){ return document.getElementById(id); });
-  var navAnchors = document.querySelectorAll(".nav-links a[href^='#']");
-  function spy(){
-    var pos = window.scrollY + 120;
-    var cur = null;
-    sections.forEach(function(s){ if (s && s.offsetTop <= pos) cur = s.id; });
-    navAnchors.forEach(function(a){
-      a.classList.toggle("active", a.getAttribute("href") === "#" + cur);
-    });
+  const burger = document.getElementById('navBurger')
+  const links = document.getElementById('navLinks')
+  const sections = [...document.querySelectorAll('main > section')]
+  function setMenu(open) {
+    links.classList.toggle('open',open)
+    burger.setAttribute('aria-expanded',String(open))
   }
-  window.addEventListener("scroll", spy, { passive: true });
-  spy();
+  burger.setAttribute('aria-controls',links.id)
+  burger.onclick = () => setMenu(!links.classList.contains('open'))
+  links.addEventListener('click',event => {
+    if (event.target.closest('a')) setMenu(false)
+  })
+  function showPage() {
+    const page = sections.find(section => '#' + section.id === location.hash) || sections[0]
+    sections.forEach(section => { section.hidden = section !== page })
+    for (const link of links.querySelectorAll('a')) {
+      const active = link.hash === '#' + page.id
+      link.classList.toggle('active',active)
+      if (active) link.setAttribute('aria-current','page')
+      else link.removeAttribute('aria-current')
+    }
+    setMenu(false)
+    if (location.hash !== '#main') window.scrollTo({top:0,behavior:'instant'})
+  }
+  window.addEventListener('hashchange',showPage)
+  showPage()
 
   /* ===== year ===== */
   var y = document.getElementById("year");
