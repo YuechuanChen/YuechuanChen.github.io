@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./navigation.css?v=2">
-<link rel="stylesheet" href="./tech-library.css?v=3">
+<link rel="stylesheet" href="./tech-library.css?v=4">
 <style>
 :root{
   --bg:#FAF7F0;
@@ -224,9 +224,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       <h1 data-reveal style="--i:1">Yuechuan Chen<span class="accent-dot">.</span></h1>
       <div class="hero-sub" data-reveal style="--i:2">// Constantin · guangzhou, cn</div>
       <div class="about-text" data-reveal>
-        <p data-i18n="about.p1">I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM &amp; Agent research to MCU-level engineering.</p>
-        <p data-i18n="about.p2">I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.</p>
-        <p data-i18n="about.p3">I'm actively looking for research opportunities in machine learning, and always open to collaboration.</p>
+        <p data-i18n="about.p1">I study microelectronic engineering at Sun Yat-sen University. My coursework spans semiconductor physics, digital circuits, and analog IC design.</p>
+        <p data-i18n="about.p2">I’m interested in how AI systems work in practice, especially LLM inference optimization and agents. I also build small embedded projects to explore how hardware and software fit together.</p>
+        <p data-i18n="about.p3">Tech Notes is where I organize course notes, paper readings, and technical observations. Moments is for photos and short updates from everyday life.</p>
         <div class="about-links"><a class="btn btn-primary" href="mailto:chenych227@mail2.sysu.edu.cn" data-i18n="ct.cta">Send me an email</a><a class="btn btn-ghost" href="https://github.com/YuechuanChen?tab=repositories">GitHub</a></div>
       </div>
     </div>
@@ -292,15 +292,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
         <button type="reset" data-i18n="moments.reset">Clear</button>
       </form>
       <p class="moments-status" role="status"></p>
-      <div class="moments-timeline">
-      <article>
-        <a class="moment-card" href="./moments/posting-test/">
-          <img src="assets/avatar.jpg" width="640" height="360" alt="">
-          <h3 data-i18n="moments.demo.title">Posting test</h3>
-          <time datetime="2026-12-14T17:12:29+08:00">17:12 (UTC+8)</time>
-        </a>
-      </article>
-    </div>
+      <div class="moments-timeline"></div>
   </div>
 </section>
 
@@ -323,7 +315,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 
 <script src="./languages.js"></script>
 <script src="./moments-calendar.js?v=1"></script>
-<script src="./tech-library.js?v=3"></script>
+<script src="./tech-library.js?v=4"></script>
 <script>
 (function(){
   "use strict";
@@ -344,10 +336,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "tag.interests": "research interests",
       "nav.about": "About Me",
       "nav.moments": "Moments",
-      "moments.demo.title": "Posting test",
-      "about.p1": "I'm an undergraduate student in <b>Microelectronic Engineering</b> at Sun Yat-sen University (2023–2027). My work sits at the intersection of intelligent systems and hardware — from LLM & Agent research to MCU-level engineering.",
-      "about.p2": "I'm currently focused on <b>LLM and Agent</b>, especially <b>LLM inference optimization</b> — making large models faster and cheaper to serve. I keep structured notes on ML/DL/LLM and validate ideas by building.",
-      "about.p3": "I'm actively looking for research opportunities in machine learning, and always open to collaboration.",
+      "about.p1": "I study microelectronic engineering at Sun Yat-sen University. My coursework spans semiconductor physics, digital circuits, and analog IC design.",
+      "about.p2": "I’m interested in how AI systems work in practice, especially LLM inference optimization and agents. I also build small embedded projects to explore how hardware and software fit together.",
+      "about.p3": "Tech Notes is where I organize course notes, paper readings, and technical observations. Moments is for photos and short updates from everyday life.",
       "int.title": "What I Work On",
       "int.sub": "Four threads that run through my study and projects.",
       "int.1t": "LLM & Agents",
@@ -359,7 +350,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "int.4t": "Embedded AI",
       "int.4d": "Bringing intelligence to constrained hardware — ATmega16, ESP32 and beyond.",
       "ct.cta": "Send me an email",
-      "ft.built": "Built with plain HTML, CSS & JavaScript"
+      "ft.built": "Built with plain HTML, CSS & JavaScript",
+      "moments.unpublished": "No moments published yet."
     },
     ja: {
       "moments.from": "開始日",
@@ -375,10 +367,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "tag.interests": "研究分野",
       "nav.about": "自己紹介",
       "nav.moments": "日々の記録",
-      "moments.demo.title": "投稿テスト",
-      "about.p1": "<b>中山大学でマイクロエレクトロニクス科学工学</b>を専攻しています（2023–2027年）。LLMやAIエージェントの研究からマイコンへの実装まで、AIとハードウェアの両方に取り組んでいます。",
-      "about.p2": "現在は<b>LLMとAIエージェント</b>、特に<b>LLMの推論最適化</b>に注力し、高速かつ低コストでモデルを運用する方法を探っています。機械学習、深層学習、LLMの学習内容をノートにまとめ、実装を通じて検証しています。",
-      "about.p3": "機械学習分野の研究に参加する機会を探しています。共同研究のお誘いも歓迎します。",
+      "about.p1": "中山大学でマイクロエレクトロニクス科学工学を専攻しています。主に半導体物理、デジタル回路、アナログIC設計を学んでいます。",
+      "about.p2": "AIシステムが実際にどう動くかに関心があり、特に大規模言語モデルの推論最適化とエージェントに注目しています。組み込み開発にも取り組み、ハードウェアとソフトウェアの連携を学んでいます。",
+      "about.p3": "「技術ノート」には授業の内容や論文を読んだ記録、技術に関する気づきをまとめています。「日々の記録」には写真や短い近況を載せます。",
       "int.title": "研究テーマ",
       "int.sub": "学習と開発の中心となる四つのテーマです。",
       "int.1t": "LLMとエージェント",
@@ -390,7 +381,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "int.4t": "組み込みAI",
       "int.4d": "ATmega16やESP32など、リソースに制約のあるハードウェアにAIを実装します。",
       "ct.cta": "メールを送る",
-      "ft.built": "HTML、CSS、JavaScriptで制作"
+      "ft.built": "HTML、CSS、JavaScriptで制作",
+      "moments.unpublished": "まだ投稿はありません。"
     },
     zh: {
       "moments.from": "开始日期",
@@ -406,10 +398,9 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "tag.interests": "研究领域",
       "nav.about": "关于我",
       "nav.moments": "日常",
-      "moments.demo.title": "发布测试",
-      "about.p1": "我是<b>中山大学微电子科学与工程</b>专业本科生（2023–2027）。我的工作处在智能系统与硬件的交汇处——从 LLM 与 Agent 研究，到 MCU 层面的工程实践。",
-      "about.p2": "目前专注于 <b>LLM 与 Agent</b>，尤其关注 <b>LLM 推理优化</b>——让大模型更快、更省地部署。我把所学整理成 ML/DL/LLM 学习笔记，并动手验证想法。",
-      "about.p3": "正在寻找机器学习方向的研究机会，也欢迎各类合作。",
+      "about.p1": "我在中山大学学习微电子科学与工程，主要接触半导体物理、数字电路和模拟集成电路设计。",
+      "about.p2": "我也关注 AI 系统在实际应用中如何运行，尤其是大语言模型的推理优化和智能体。平时会做一些嵌入式小项目，理解硬件和软件怎样配合。",
+      "about.p3": "我用「技术笔记」整理课程知识、论文阅读和技术见闻，用「日常」记录生活中的照片和片段。",
       "int.title": "研究方向",
       "int.sub": "贯穿我学习与项目的四条主线。",
       "int.1t": "LLM 与 Agent",
@@ -421,7 +412,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "int.4t": "嵌入式 AI",
       "int.4d": "把智能带到资源受限的硬件上——ATmega16、ESP32 等。",
       "ct.cta": "给我发邮件",
-      "ft.built": "用纯 HTML、CSS 与 JavaScript 构建"
+      "ft.built": "用纯 HTML、CSS 与 JavaScript 构建",
+      "moments.unpublished": "暂无公开动态。"
     }
   };
 
@@ -469,7 +461,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       article.querySelector('time').textContent = clock.format(date)+' (UTC+8)'
       group.append(article)
     }
-    if (!timeline.childElementCount) momentStatus.textContent = dictionary['moments.empty']
+    if (!timeline.childElementCount) momentStatus.textContent = dictionary[moments.length ? 'moments.empty' : 'moments.unpublished']
   }
 
   dateForm.addEventListener('submit',event => {

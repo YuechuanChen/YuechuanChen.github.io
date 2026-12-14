@@ -14,10 +14,6 @@
 .tech-article .tech-body{margin:22px 0}
 .tech-article figure{margin:26px 0}
 .tech-photos img{display:block;max-width:100%;height:auto;border-radius:12px}
-.tech-diagram{display:grid;grid-template-columns:1fr 1.2fr 1fr;border:1px solid var(--line);overflow:hidden;border-radius:12px;text-align:center}
-.tech-diagram span{display:grid;place-items:center;padding:25px 6px;background:#e7d8cb}
-.tech-diagram span:nth-child(2){background:#fffdf9;border-inline:1px dashed var(--accent)}
-.tech-diagram span:last-child{background:#dce3d6}
 .tech-article figcaption{font-size:.85rem;color:var(--muted);margin-top:7px}
 .tech-day > h4{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted);margin:22px 0 12px}
 .tech-day > h4::after{content:"";flex:1;border-top:1px solid var(--line)}
