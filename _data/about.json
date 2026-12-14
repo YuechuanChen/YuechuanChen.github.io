@@ -1,0 +1,41 @@
+{
+  "name": "Yuechuan Chen",
+  "subtitle": "// Constantin · guangzhou, cn",
+  "email": "chenych227@mail2.sysu.edu.cn",
+  "github": "https://github.com/YuechuanChen?tab=repositories",
+  "translations": {
+    "en": {
+      "about.p1": "I’m studying Microelectronic Engineering at Sun Yat-sen University. My coursework covers semiconductor physics and devices, analog integrated circuits, digital circuits, and embedded systems.",
+      "about.p2": "I’m also learning the fundamentals of large AI models, with a particular interest in AI infrastructure: the hardware and software that support model training, deployment, and operation.",
+      "about.p3": "This is where I keep study notes and share glimpses of everyday life. You’ll find them in Tech Notes and Moments.",
+      "int.title": "Research Interests",
+      "int.1t": "Microelectronic Engineering",
+      "int.1d": "My main undergraduate focus starts with solid-state physics and quantum mechanics, then moves through semiconductor physics, micro- and nanoelectronic devices, and micro- and nanofabrication. From digital and analog integrated circuits, I go on to computer architecture, embedded systems, and sensors.",
+      "int.2t": "AI Infrastructure and Large Models",
+      "int.2d": "Alongside my degree, I study machine learning, deep learning, and PyTorch. I’m interested in how AI infrastructure supports large-model training and deployment, especially model serving and inference optimization.",
+      "ct.cta": "Send me an email"
+    },
+    "ja": {
+      "about.p1": "中山大学でマイクロエレクトロニクス科学工学を専攻しています。主に半導体物理とデバイス、アナログ集積回路、デジタル回路、組み込みシステムを学んでいます。",
+      "about.p2": "大規模AIモデルの基礎も学んでいます。特に関心があるのは、モデルの学習・展開・運用を支えるハードウェアとソフトウェア、つまりAIインフラです。",
+      "about.p3": "このサイトでは「技術ノート」に学んだことをまとめ、「日々の記録」で暮らしのひとこまを紹介しています。",
+      "int.title": "研究関心",
+      "int.1t": "マイクロエレクトロニクス科学工学",
+      "int.1d": "学部での専攻であり、学習の中心です。固体物理と量子力学を土台に、半導体物理、マイクロ・ナノ電子デバイス、微細加工技術へと学びを進めています。デジタル・アナログ集積回路から、コンピュータアーキテクチャ、組み込みシステム、センサーへと範囲を広げています。",
+      "int.2t": "AIインフラと大規模モデル",
+      "int.2d": "専攻に加え、機械学習、深層学習、PyTorchを学んでいます。大規模モデルの学習と展開を支えるAIインフラに関心があり、特にモデルの運用と推論の最適化に注目しています。",
+      "ct.cta": "メールを送る"
+    },
+    "zh": {
+      "about.p1": "我目前在中山大学学习微电子科学与工程，主要接触半导体物理与器件、模拟集成电路、数字电路和嵌入式系统。",
+      "about.p2": "我也在学习 AI 大模型的基础知识，尤其关注 AI 基础设施（AI Infra），想了解支撑大模型训练、部署与运行的软硬件系统。",
+      "about.p3": "这里是我的个人站。我用「技术笔记」整理平时的学习记录，用「日常」分享生活中的片段。",
+      "int.title": "研究方向",
+      "int.1t": "微电子科学与工程",
+      "int.1d": "这是我的本科专业和主要学习方向。我从固体物理和量子力学出发，学习半导体物理与微纳电子器件，再延伸到微纳加工技术、数字与模拟集成电路，最后从计算机体系结构走向嵌入式系统与传感器。",
+      "int.2t": "AI 基础设施与大模型",
+      "int.2d": "我在专业之外也学习机器学习、深度学习和 PyTorch，并关注 AI Infra 如何支撑大模型训练与部署，尤其是模型部署和推理优化。",
+      "ct.cta": "给我发邮件"
+    }
+  }
+}

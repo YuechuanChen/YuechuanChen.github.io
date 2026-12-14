@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +16,7 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./navigation.css?v=2">
-<link rel="stylesheet" href="./tech-library.css?v=4">
+<link rel="stylesheet" href="./tech-library.css?v=5">
 <style>
 :root{
   --bg:#FAF7F0;
@@ -217,13 +220,13 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <div class="hero">
   <div class="wrap hero-inner">
     <div>
-      <h1 data-reveal style="--i:1">Yuechuan Chen<span class="accent-dot">.</span></h1>
-      <div class="hero-sub" data-reveal style="--i:2">// Constantin · guangzhou, cn</div>
+      <h1 data-reveal style="--i:1">{{ site.data.about.name | escape }}<span class="accent-dot">.</span></h1>
+      <div class="hero-sub" data-reveal style="--i:2">{{ site.data.about.subtitle | escape }}</div>
       <div class="about-text" data-reveal>
-        <p data-i18n="about.p1">I’m studying Microelectronic Engineering at Sun Yat-sen University. My coursework covers semiconductor physics and devices, analog integrated circuits, digital circuits, and embedded systems.</p>
-        <p data-i18n="about.p2">I’m also learning the fundamentals of large AI models, with a particular interest in AI infrastructure: the hardware and software that support model training, deployment, and operation.</p>
-        <p data-i18n="about.p3">This is where I keep study notes and share glimpses of everyday life. You’ll find them in Tech Notes and Moments.</p>
-        <div class="about-links"><a class="btn btn-primary" href="mailto:chenych227@mail2.sysu.edu.cn" data-i18n="ct.cta">Send me an email</a><a class="btn btn-ghost" href="https://github.com/YuechuanChen?tab=repositories">GitHub</a></div>
+        <p data-i18n="about.p1">{{ site.data.about.translations.en["about.p1"] | escape }}</p>
+        <p data-i18n="about.p2">{{ site.data.about.translations.en["about.p2"] | escape }}</p>
+        <p data-i18n="about.p3">{{ site.data.about.translations.en["about.p3"] | escape }}</p>
+        <div class="about-links"><a class="btn btn-primary" href="mailto:{{ site.data.about.email | escape }}" data-i18n="ct.cta">{{ site.data.about.translations.en["ct.cta"] | escape }}</a><a class="btn btn-ghost" href="{{ site.data.about.github | escape }}">GitHub</a></div>
       </div>
     </div>
   </div>
@@ -232,16 +235,16 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 <section id="interests">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <h2 class="section-title" data-i18n="int.title">Research Interests</h2>
+      <h2 class="section-title" data-i18n="int.title">{{ site.data.about.translations.en["int.title"] | escape }}</h2>
     </div>
     <div class="interest-list">
       <article class="interest-line" data-reveal>
-        <h3 data-i18n="int.1t">Microelectronic Engineering</h3>
-        <p data-i18n="int.1d">My main undergraduate focus starts with solid-state physics and quantum mechanics, then moves through semiconductor physics, micro- and nanoelectronic devices, and micro- and nanofabrication. From digital and analog integrated circuits, I go on to computer architecture, embedded systems, and sensors.</p>
+        <h3 data-i18n="int.1t">{{ site.data.about.translations.en["int.1t"] | escape }}</h3>
+        <p data-i18n="int.1d">{{ site.data.about.translations.en["int.1d"] | escape }}</p>
       </article>
       <article class="interest-line" data-reveal>
-        <h3 data-i18n="int.2t">AI Infrastructure and Large Models</h3>
-        <p data-i18n="int.2d">Alongside my degree, I study machine learning, deep learning, and PyTorch. I’m interested in how AI infrastructure supports large-model training and deployment, especially model serving and inference optimization.</p>
+        <h3 data-i18n="int.2t">{{ site.data.about.translations.en["int.2t"] | escape }}</h3>
+        <p data-i18n="int.2d">{{ site.data.about.translations.en["int.2d"] | escape }}</p>
       </article>
     </div>
   </div>
@@ -274,12 +277,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       </form>
       <p class="moments-status" role="status"></p>
       <div class="moments-timeline">
+        {% for moment in site.moments %}
         <article>
-          <a class="moment-card" href="./moments/welcome/">
-            <h3 lang="en">Welcome to my personal website</h3>
-            <time datetime="2026-12-14T18:20:05+08:00">2026-12-14</time>
+          <a class="moment-card" href="{{ moment.url | relative_url }}">
+            {% if moment.cover and moment.cover != empty %}<img src="{{ moment.cover | relative_url }}" alt="{{ moment.cover_alt | escape }}" loading="lazy">{% endif %}
+            <h3{% if moment.language %} lang="{{ moment.language | escape }}"{% endif %}>{{ moment.title | escape }}</h3>
+            <time datetime="{{ moment.date | date_to_xmlschema }}">{{ moment.date | date: "%Y-%m-%d" }}</time>
           </a>
         </article>
+        {% endfor %}
       </div>
   </div>
 </section>
@@ -296,14 +302,16 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
 
 <footer>
   <div class="wrap footer-inner">
-    <p>© <span id="year">2026</span> Yuechuan Chen · <span data-i18n="ft.built">Built with plain HTML, CSS &amp; JavaScript</span></p>
+    <p>© <span id="year">2026</span> {{ site.data.about.name | escape }} · <span data-i18n="ft.built">Built with plain HTML, CSS &amp; JavaScript</span></p>
 
   </div>
 </footer>
 
 <script src="./languages.js"></script>
 <script src="./moments-calendar.js?v=1"></script>
-<script src="./tech-library.js?v=4"></script>
+<script src="./about-content.js"></script>
+<script src="./tech-catalog.js"></script>
+<script src="./tech-library.js?v=5"></script>
 <script>
 (function(){
   "use strict";
@@ -323,15 +331,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "inference": "Inference Optimization",
       "nav.about": "About Me",
       "nav.moments": "Moments",
-      "about.p1": "I’m studying Microelectronic Engineering at Sun Yat-sen University. My coursework covers semiconductor physics and devices, analog integrated circuits, digital circuits, and embedded systems.",
-      "about.p2": "I’m also learning the fundamentals of large AI models, with a particular interest in AI infrastructure: the hardware and software that support model training, deployment, and operation.",
-      "about.p3": "This is where I keep study notes and share glimpses of everyday life. You’ll find them in Tech Notes and Moments.",
-      "int.title": "Research Interests",
-      "int.1t": "Microelectronic Engineering",
-      "int.1d": "My main undergraduate focus starts with solid-state physics and quantum mechanics, then moves through semiconductor physics, micro- and nanoelectronic devices, and micro- and nanofabrication. From digital and analog integrated circuits, I go on to computer architecture, embedded systems, and sensors.",
-      "int.2t": "AI Infrastructure and Large Models",
-      "int.2d": "Alongside my degree, I study machine learning, deep learning, and PyTorch. I’m interested in how AI infrastructure supports large-model training and deployment, especially model serving and inference optimization.",
-      "ct.cta": "Send me an email",
       "ft.built": "Built with plain HTML, CSS & JavaScript",
       "moments.unpublished": "No moments published yet."
     },
@@ -348,15 +347,6 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "inference": "推論の最適化",
       "nav.about": "自己紹介",
       "nav.moments": "日々の記録",
-      "about.p1": "中山大学でマイクロエレクトロニクス科学工学を専攻しています。主に半導体物理とデバイス、アナログ集積回路、デジタル回路、組み込みシステムを学んでいます。",
-      "about.p2": "大規模AIモデルの基礎も学んでいます。特に関心があるのは、モデルの学習・展開・運用を支えるハードウェアとソフトウェア、つまりAIインフラです。",
-      "about.p3": "このサイトでは「技術ノート」に学んだことをまとめ、「日々の記録」で暮らしのひとこまを紹介しています。",
-      "int.title": "研究関心",
-      "int.1t": "マイクロエレクトロニクス科学工学",
-      "int.1d": "学部での専攻であり、学習の中心です。固体物理と量子力学を土台に、半導体物理、マイクロ・ナノ電子デバイス、微細加工技術へと学びを進めています。デジタル・アナログ集積回路から、コンピュータアーキテクチャ、組み込みシステム、センサーへと範囲を広げています。",
-      "int.2t": "AIインフラと大規模モデル",
-      "int.2d": "専攻に加え、機械学習、深層学習、PyTorchを学んでいます。大規模モデルの学習と展開を支えるAIインフラに関心があり、特にモデルの運用と推論の最適化に注目しています。",
-      "ct.cta": "メールを送る",
       "ft.built": "HTML、CSS、JavaScriptで制作",
       "moments.unpublished": "まだ投稿はありません。"
     },
@@ -373,21 +363,14 @@ footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
       "inference": "推理优化",
       "nav.about": "关于我",
       "nav.moments": "日常",
-      "about.p1": "我目前在中山大学学习微电子科学与工程，主要接触半导体物理与器件、模拟集成电路、数字电路和嵌入式系统。",
-      "about.p2": "我也在学习 AI 大模型的基础知识，尤其关注 AI 基础设施（AI Infra），想了解支撑大模型训练、部署与运行的软硬件系统。",
-      "about.p3": "这里是我的个人站。我用「技术笔记」整理平时的学习记录，用「日常」分享生活中的片段。",
-      "int.title": "研究方向",
-      "int.1t": "微电子科学与工程",
-      "int.1d": "这是我的本科专业和主要学习方向。我从固体物理和量子力学出发，学习半导体物理与微纳电子器件，再延伸到微纳加工技术、数字与模拟集成电路，最后从计算机体系结构走向嵌入式系统与传感器。",
-      "int.2t": "AI 基础设施与大模型",
-      "int.2d": "我在专业之外也学习机器学习、深度学习和 PyTorch，并关注 AI Infra 如何支撑大模型训练与部署，尤其是模型部署和推理优化。",
-      "ct.cta": "给我发邮件",
       "ft.built": "用纯 HTML、CSS 与 JavaScript 构建",
       "moments.unpublished": "暂无公开动态。"
     }
   };
 
   const englishTitle = document.title
+  for (const lang of Object.keys(I18N)) Object.assign(I18N[lang], aboutContent[lang])
+
   const dateForm = document.querySelector('.moments-dates')
   const timeline = document.querySelector('.moments-timeline')
   const momentStatus = document.querySelector('.moments-status')

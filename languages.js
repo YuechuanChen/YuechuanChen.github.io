@@ -3,7 +3,7 @@ function setupLanguages(update) {
   function apply(lang) {
     if (!['en','zh','ja'].includes(lang)) lang = 'en'
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang
-    document.querySelector('.lang-toggle').setAttribute('aria-label', {en:'Language',zh:'语言',ja:'言語'}[lang])
+    document.querySelector('.lang-toggle')?.setAttribute('aria-label', {en:'Language',zh:'语言',ja:'言語'}[lang])
     for (const button of buttons) {
       const active = button.dataset.lang === lang
       button.classList.toggle('active',active)

@@ -1,44 +1,26 @@
-# YuechuanChen.github.io
+# Personal site
 
-Personal homepage of **Yuechuan Chen** — undergraduate in Microelectronic Engineering @ Sun Yat-sen University. Research interests: LLM, Agents, inference optimization, embedded AI.
+The three homepage sections share `index.html`. GitHub Pages runs Jekyll on pushes to `main` and serves the resulting static site.
 
-## Live site
+## Edit in a browser
 
-<https://YuechuanChen.github.io>
+1. Open [Pages CMS](https://app.pagescms.org/) and sign in with GitHub.
+2. On first use, install the Pages CMS GitHub App for `YuechuanChen/YuechuanChen.github.io` and open the `main` branch.
+3. Choose **Moments** or **Tech Notes**, create an entry, fill in the title and content, and optionally upload a cover or insert images in the body. Save the entry, then wait for GitHub Pages to deploy.
 
-## Structure
+The **About Me** entry opens the site's JSON content file. The repository is public. Keep private drafts and their attachments outside this repository.
 
-```
-index.html        Single-file site (inline CSS & JS, no build step)
-assets/avatar.jpg GitHub avatar
-```
+## Edit files directly
 
-## Features
+| Content | Source |
+| --- | --- |
+| About Me and its EN, 中文 and 日本語 copy | `_data/about.json` |
+| Moments | One Markdown file per entry in `_moments/` |
+| Tech Notes | One Markdown file per note in `_notes/` |
+| Uploaded images | `assets/uploads/` |
 
-- EN / 中文 language toggle (persisted in `localStorage`)
-- Live GitHub stats pulled from the GitHub API (with static fallback)
-- Fully responsive, respects `prefers-reduced-motion`
-- No frameworks, no build tools — plain HTML/CSS/JS
+For a Moment, copy the structure of `_moments/welcome.md`. Set `title` and `date`. Dates without an offset use Shanghai time. The Markdown body and the `cover`, `cover_alt` and `language` fields are optional. The filename determines the detail URL, so keep it stable when editing a published post.
 
-## Edit
+A note uses `title`, `date`, `field`, `topic`, and `kind` in its front matter, followed by its Markdown body. Optionally set `source`, `cover`, and `cover_alt`. To localize a note, set `title_zh`, `title_ja`, `source_zh`, `source_ja`, `body_zh`, or `body_ja`. Omitted translations fall back to the base copy. Use root-relative media URLs such as `/assets/uploads/example.jpg` in Markdown. The current classification keys are in `.pages.yml` and their display names are in `tech-library.js`.
 
-Everything lives in `index.html`:
-
-- `I18N` object — all visible copy in both languages
-- `.proj-card` blocks — project cards
-- `.tl-item` blocks — timeline entries
-
-## Deploy
-
-Push to the `main` branch of this repo — GitHub Pages serves it automatically at `https://YuechuanChen.github.io`.
-
-```
-git init
-git add .
-git commit -m "Initial personal homepage"
-git branch -M main
-git remote add origin https://github.com/YuechuanChen/YuechuanChen.github.io.git
-git push -u origin main
-```
-
-Then in the repo: **Settings → Pages → Source: Deploy from a branch → main / (root)** (user sites usually work automatically once the repo exists).
+Jekyll creates the Moments listing and details, the Tech Notes search index, and the individual note payloads. To preview source locally, use the GitHub Pages version of Jekyll. Opening the source HTML directly bypasses that rendering.

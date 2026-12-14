@@ -19,12 +19,10 @@ const techLabels = {
   practice:['实践记录','Practice log','実践記録']
 }
 
-const techNotes = []
-
 function updateTechLibrary(lang) {
   const root = document.querySelector('[data-tech-library]')
   const index = {zh:0,en:1,ja:2}[lang]
-  const label = key => techLabels[key][index]
+  const label = key => techLabels[key]?.[index] || key
   const make = (tag, text) => {
     const element = document.createElement(tag)
     if (text !== undefined) element.textContent = text
@@ -118,7 +116,11 @@ function updateTechLibrary(lang) {
   render()
 }
 
-function renderTechNote(lang) {
+let noteContentRequest
+let noteLanguage
+
+async function renderTechNote(lang) {
+  noteLanguage = lang
   const root = document.querySelector('[data-tech-note]')
   const id = new URLSearchParams(location.search).get('id')
   const note = techNotes.find(item => item.slug === id)
@@ -134,27 +136,42 @@ function renderTechNote(lang) {
   tags.replaceChildren()
   for (const key of [note.field,note.topic,note.type]) {
     const tag = document.createElement('span')
-    tag.textContent = techLabels[key][index]
+    tag.textContent = techLabels[key]?.[index] || key
     tags.append(tag)
   }
   const date = article.querySelector('time')
   date.dateTime = note.date
   date.textContent = note.date
-  article.querySelector('.tech-source').textContent = note.source[index]
-  article.querySelector('.tech-body').textContent = note.body[index]
+  const source = article.querySelector('.tech-source')
+  source.textContent = note.source[index] ? ' · '+note.source[index] : ''
+  const body = article.querySelector('.tech-body')
   const photos = article.querySelector('.tech-photos')
   photos.replaceChildren()
-  for (const image of note.images || []) {
+  if (note.cover) {
     const figure = document.createElement('figure')
     const photo = document.createElement('img')
-    photo.src = new URL(image.src,techDetailURL)
-    photo.alt = image.alt[index]
+    photo.src = new URL(note.cover,techDetailURL)
+    photo.alt = note.coverAlt || ''
     figure.append(photo)
-    if (image.caption) {
-      const caption = document.createElement('figcaption')
-      caption.textContent = image.caption[index]
-      figure.append(caption)
-    }
     photos.append(figure)
+  }
+  const status = article.querySelector('.tech-load-status')
+  try {
+    noteContentRequest ||= fetch(note.url).then(response => {
+      if (!response.ok) throw new Error('Unable to load note')
+      return response.json()
+    }).catch(error => {
+      noteContentRequest = undefined
+      throw error
+    })
+    const content = await noteContentRequest
+    if (lang !== noteLanguage) return
+    // Jekyll renders Markdown from the site's own public content collection.
+    body.innerHTML = content[lang]?.trim() || content.en
+    status.textContent = ''
+  } catch {
+    if (lang === noteLanguage) {
+      status.textContent = ['加载笔记失败，请刷新重试。','Could not load the note. Refresh to try again.','ノートを読み込めませんでした。再読み込みしてください。'][index]
+    }
   }
 }

@@ -12,6 +12,8 @@
 .tech-tags span{font-size:.78rem;border-radius:20px;background:#f1e7da;padding:3px 10px;color:var(--accent-ink,var(--accent))}
 .tech-article .tech-meta{color:var(--muted);font-size:.9rem}
 .tech-article .tech-body{margin:22px 0}
+.tech-body img{max-width:100%;height:auto}
+.tech-body pre{overflow-x:auto}
 .tech-article figure{margin:26px 0}
 .tech-photos img{display:block;max-width:100%;height:auto;border-radius:12px}
 .tech-article figcaption{font-size:.85rem;color:var(--muted);margin-top:7px}

@@ -1,0 +1,23 @@
+timezone: Asia/Shanghai
+collections:
+  moments:
+    output: true
+    permalink: /moments/:name/
+  notes:
+    output: true
+    permalink: /tech/content/:name.json
+defaults:
+  - scope:
+      path: ""
+      type: moments
+    values:
+      layout: moment
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note-data
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

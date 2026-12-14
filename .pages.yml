@@ -1,0 +1,97 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+components:
+  cover:
+    type: image
+    label: Cover image
+  cover_alt:
+    type: string
+    label: Image description
+
+content:
+  - name: about
+    label: About Me
+    type: file
+    path: _data/about.json
+    format: code
+  - name: moments
+    label: Moments
+    type: collection
+    path: _moments
+    format: yaml-frontmatter
+    filename:
+      template: '{year}-{month}-{day}-{primary}.md'
+      field: create
+    view:
+      fields: [title, date]
+      default: {sort: date, order: desc}
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - name: date
+        label: Date and time (Shanghai)
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+      - {name: language, label: Language tag (optional), type: string}
+      - {name: cover, component: cover}
+      - {name: cover_alt, component: cover_alt}
+      - {name: body, label: Body, type: rich-text}
+  - name: notes
+    label: Tech Notes
+    type: collection
+    path: _notes
+    format: yaml-frontmatter
+    filename:
+      template: '{year}-{month}-{day}-{primary}.md'
+      field: create
+    view:
+      fields: [title, date, field, topic]
+      default: {sort: date, order: desc}
+    fields:
+      - {name: title, label: Title, type: string, required: true}
+      - {name: title_zh, label: Chinese title, type: string}
+      - {name: title_ja, label: Japanese title, type: string}
+      - {name: date, label: Date, type: date, required: true}
+      - name: field
+        label: Field
+        type: select
+        required: true
+        options:
+          values:
+            - {value: micro, label: Microelectronics and ICs}
+            - {value: ai, label: AI and Computing}
+            - {value: engineering, label: Engineering}
+      - name: topic
+        label: Topic
+        type: select
+        required: true
+        options:
+          values:
+            - {value: semiconductor, label: Semiconductor Physics}
+            - {value: digital, label: Digital Circuit Design}
+            - {value: analog, label: Analog IC Design}
+            - {value: llm, label: LLM Inference}
+            - {value: agent, label: Agents}
+            - {value: embedded, label: Embedded Development}
+      - name: kind
+        label: Note type
+        type: select
+        required: true
+        options:
+          values:
+            - {value: course, label: Course note}
+            - {value: paper, label: Paper note}
+            - {value: clipping, label: Clipping and commentary}
+            - {value: practice, label: Practice log}
+      - {name: source, label: Source, type: string}
+      - {name: source_zh, label: Chinese source label, type: string}
+      - {name: source_ja, label: Japanese source label, type: string}
+      - {name: cover, component: cover}
+      - {name: cover_alt, component: cover_alt}
+      - {name: body, label: Body, type: rich-text, required: true}
+      - {name: body_zh, label: Chinese body (Markdown), type: text}
+      - {name: body_ja, label: Japanese body (Markdown), type: text}
